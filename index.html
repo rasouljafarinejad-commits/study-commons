@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6b46c1"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Study Commons"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="İSTEK English B, literature, Extended Essay, games and the Commons Weekly magazine.">
+<meta property="og:type" content="website"><meta property="og:title" content="The Study Commons"><meta property="og:description" content="Read deeply · Think freely · Write boldly. English B, literature, Extended Essay, games and the Commons Weekly magazine at İSTEK."><meta property="og:url" content="https://rasouljafarinejad-commits.github.io/study-commons/"><meta property="og:image" content="https://rasouljafarinejad-commits.github.io/study-commons/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Study Commons</title>
@@ -606,6 +610,44 @@ html:not(.xmas) .xmlights{display:none}
 @keyframes xmin{from{opacity:0;transform:translate(-50%,-30px)}}
 @media (max-width:600px){.xmgreet{font-size:13px;white-space:normal;text-align:center;width:86vw}.xmbtn{bottom:72px}}
 @media (prefers-reduced-motion:reduce){.xmlights i{animation:none}}
+
+/* extras */
+.xdock{position:fixed;left:14px;bottom:122px;z-index:60;display:flex;flex-direction:column;gap:8px}
+.xdock button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.xdock button[hidden]{display:none}
+#xinst{background:#6b46c1;color:#fff;font-weight:700}
+.xmodal{position:fixed;inset:0;z-index:90;background:rgba(20,10,40,.55);display:grid;place-items:center;padding:16px;animation:xfade .2s}
+.xmbox{position:relative;background:#fff;color:#1d1d2b;border-radius:20px;padding:22px 22px 18px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:xpop .25s ease-out;max-height:90vh;overflow:auto}
+.xmbox h3{margin:0 0 8px}.xmx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;cursor:pointer;color:#666}
+.xmb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.xmb select{border:2px solid #d0c7f5;border-radius:10px;padding:7px 10px;font:inherit}
+.xqr{display:grid;place-items:center;margin:10px 0}.xqr canvas{width:220px;height:220px;image-rendering:pixelated;border-radius:12px;box-shadow:0 0 0 1px #eee}
+.xurl{width:100%;box-sizing:border-box;border:2px solid #e3e0f5;border-radius:10px;padding:8px 10px;font:13px monospace;color:#444}
+.xsteps{padding-left:20px;line-height:1.6}.xios{display:inline-block;border:1px solid #888;border-radius:4px;padding:0 4px}
+.xf{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:14px;color:#5c5470}.xf input,.xf select{border:2px solid #d0c7f5;border-radius:10px;padding:8px 10px;font:inherit;color:#1d1d2b}
+.xq{margin:8px 0;padding:8px 12px;border-left:4px solid #25d366;background:#f3fbf8;border-radius:6px;white-space:pre-wrap}
+.lb{list-style:none;padding:0;margin:8px 0}.lb li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px}.lb li:nth-child(odd){background:#f6f3ff}.lb li span{width:30px}.lb li b{flex:1}.lb li em{font-style:normal;font-weight:700;color:#5b3fc4}
+.xsave button{border:0;background:#ffd23f;color:#3b2416;border-radius:8px;padding:6px 8px;font-weight:700;cursor:pointer}.wdstat .xsave{padding:4px;background:none;border:0}
+@keyframes xfade{from{opacity:0}}@keyframes xpop{from{transform:scale(.9);opacity:0}}
+.trophy{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(20,10,40,.45);color:#fff;text-align:center;animation:xfade .25s;transition:opacity .5s;cursor:pointer}
+.trophy.out{opacity:0}.trophy b{font-size:clamp(26px,5vw,44px);text-shadow:0 3px 0 #5b3fc4;animation:xpop .5s .25s both}.trophy span{font-size:20px;opacity:.9}
+.tcup{font-size:110px;line-height:1;animation:tcup .9s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 8px 20px rgba(255,210,63,.7))}
+.trays{position:absolute;width:640px;height:640px;background:repeating-conic-gradient(rgba(255,210,63,.28) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:trays 6s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%)}
+@keyframes tcup{from{transform:scale(0) rotate(-30deg)}}@keyframes trays{to{transform:rotate(360deg)}}
+#view.vt-in{animation:vtin .38s ease-out}@keyframes vtin{from{opacity:0;transform:translateY(14px)}}
+.mgflip{animation:mgflip .6s cubic-bezier(.3,.8,.3,1);transform-origin:left center;backface-visibility:hidden}
+@keyframes mgflip{from{transform:perspective(1600px) rotateY(-80deg);opacity:.3;box-shadow:-30px 0 40px rgba(0,0,0,.25)}}
+.chmicrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chmic{border:0;background:#25d366;color:#fff;border-radius:999px;padding:8px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer}.chmic.on{background:#e03131;animation:xpulse 1s infinite}#chmicst{font-size:13px;color:#54656f}
+@keyframes xpulse{50%{box-shadow:0 0 0 8px rgba(224,49,49,.2)}}
+.rabanner{background:linear-gradient(120deg,#c2255c,#e8590c 60%,#fab005)!important}
+.rahero{background:linear-gradient(135deg,#c2255c,#e8590c);color:#fff;border-radius:22px;padding:20px 24px;margin:4px 0 14px}.rahero h2{color:#fff;margin:0 0 6px}.rahero p{margin:0;color:#fff3e6}
+.ranote{background:#fff3bf;border-radius:12px;padding:10px 14px}
+.racard{background:#fff;border:2px solid #f3d9c4;border-radius:20px;padding:22px;margin-top:12px;text-align:center;color:#1d1d2b}
+.rameta{font-size:13px;color:#8a6d5a}.rasent{font-size:clamp(22px,4vw,32px);line-height:1.4;margin:14px 0;font-weight:600}
+.rasent span.ok{color:#2b8a3e;background:#d3f9d8;border-radius:6px;padding:0 3px}.rasent span.miss{color:#c92a2a;background:#ffe3e3;border-radius:6px;padding:0 3px;text-decoration:underline wavy}
+.raheard{min-height:22px;color:#6b6480;font-style:italic}.rascore b{font-size:34px;color:#e8590c}.rascore{margin:8px 0}
+.rabtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.rabtns .btn.on{background:#e03131;animation:xpulse 1s infinite}
+.fnmus{font-size:14px;vertical-align:middle;margin-left:8px}
+@media (max-width:600px){.xdock{bottom:116px}.xdock button{width:36px;height:36px;font-size:16px}}
 </style>
 <style>
 .wrnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
@@ -6907,6 +6949,7 @@ function spMark(id,act,v){const p=spP(id);p[act]=v===undefined?true:v;save()}
 
 function spHome(){const tot=SPK.length,done=SPK.filter(x=>spDoneN(x.id)>=SPACT.length).length;
  return`<h2>Speaking</h2><p class="lead">Practise the language first, then talk. Pick a situation: each one takes you through seven short activities, from learning the phrases to a full role-play with a partner.</p>
+<button class="sbkbanner rabanner" data-ra="open"><span class="sbkb-k">New</span><b>Read Aloud</b><span>Read sentences out loud. The app listens and shows which words came through clearly.</span><i>Open →</i></button>
 <button class="sbkbanner chtban" data-cht="hub"><span class="sbkb-k">New</span><b>Chatterbox</b><span>Learn English from chat messages: 55 chats between friends, kids and parents, class groups and teachers, plus text-speak, a tone game and a fun zone.</span><i>Open →</i></button>
 <button class="sbkbanner sttban" data-stt="hub"><span class="sbkb-k">New</span><b>The Silver Tongue Theatre</b><span>Choose your words and watch their face: 12 scenes in which tone and register decide the ending.</span><i>Open →</i></button>
 <button class="sbkbanner" data-sbk="openws"><span class="sbkb-k">New</span><b>Speak it better</b><span>Swap plain words for powerful ones: an upgrade bank, speaking habits, a challenge game and one-minute talks.</span><i>Open →</i></button>
@@ -7537,7 +7580,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-stt]");if(
  if(!top)return;
  const el=(["pick","count","next","back","again"].includes(a)&&document.querySelector(".sttstage"))||document.getElementById("view"),nav=document.querySelector("nav.sub"),off=(nav?nav.getBoundingClientRect().height:0)+8;
  const y=el.getBoundingClientRect().top;if(!el.matches(".sttstage")||y<off||innerWidth<861)scrollTo(0,Math.max(0,y+scrollY-off))});
-V["ll-speaking"]=()=>`<div class="spwrap">${CHT.v?chView():STT.v?sttView():st.spws?sbkView():spView()}</div>`;
+V["ll-speaking"]=()=>`<div class="spwrap">${RA.v?raView():CHT.v?chView():STT.v?sttView():st.spws?sbkView():spView()}</div>`;
 /* ===== Extra word games: Crossword, Word Search, Unscramble, Memory ===== */
 const XGSRC=[["w11","1100 Academic Words"],["s11","Synonyms"],["mix","Mix"]];
 function xgPool(src){const out=[],seen=new Set(),add=(w,c)=>{w=String(w||"").toLowerCase().trim();if(!/^[a-z]{4,10}$/.test(w)||seen.has(w)||!c)return;seen.add(w);out.push({w:w.toUpperCase(),cl:String(c).replace(/\s+/g," ").trim()})};
@@ -8338,7 +8381,7 @@ else{const q=J.qs[J.i];body=`<div class="grjudge"><div class="grjtop"><span>Time
 if(g==="rush"){const R=st.grr;const src=[["all","Everything"],["w11","1100 Academic Words"],["pv","Phrasal verbs"],["col","Collocations"]],sv=st.grrs||"all";if(!R||R.over&&!R.shown)body=`<div class="panel soft grgame"><h3 style="margin-top:0">Word Rush</h3><p>A meaning, a synonym clue or a sentence with a gap appears. Pick the right word before the clock runs out. Words come from the Vocabulary section.</p><div class="pills" style="margin:6px 0 12px">${src.map(x=>`<button class="pill${sv===x[0]?" on":""}" data-gr="rsrc:${x[0]}">${x[1]}</button>`).join("")}</div><p class="small">Best score: <b>${G.best.rush||0}</b></p>${R&&R.over?`<p><b>Time’s up! You scored ${R.score}.</b></p>`:""}<button class="btn" data-gr="rstart">${R&&R.over?"Play again":"Start"}</button></div>`;
 else{const q=R.q;body=`<div class="grjudge"><div class="grjtop"><span>Time: <b id="grtime">${R.left}</b>s</span><span>Score: <b>${R.score}</b></span><span>Streak: <b>${R.streak}</b></span></div><p class="small" style="text-align:center;margin:0">${q.k}</p><p class="grjs">${esc(q.s)}</p><div class="grans rush">${q.o.map((o,j)=>`<button class="opt" data-gr="rans:${j}">${esc(o)}</button>`).join("")}</div>${R.last?`<p class="small" style="text-align:center">${R.last}</p>`:""}</div>`}}
 if(g==="angel")body=angView();if(g==="hang")body=hmView();if(XG[g])body=XG[g]();
-return`<h2>Games</h2><p class="lead">Games that mix everything in the Language Lab: grammar from every chapter and words from the Vocabulary section.</p>${tabs}${body}`};
+return`<h2>Games</h2>${window.CLOUDON?`<p><button class="btn ghost" data-cl="lb">🏆 Class leaderboards</button></p>`:""}<p class="lead">Games that mix everything in the Language Lab: grammar from every chapter and words from the Vocabulary section.</p>${tabs}${body}`};
 const grPool=sv=>{const out=[];if(sv==="all"||sv==="w11")W11X.forEach(e=>{const x=e.x,w=w11clean(x[0]);out.push({w,k:"Which word means…",s:x[2]});out.push({w,k:"Complete the sentence",s:x[7],x});const sy=w11Syn(x);if(sy.length)out.push({w,k:"Which word has a similar meaning to…",s:sy.join(", ")})});
 if(sv==="all"||sv==="w11")S11X.forEach(e=>{out.push({w:e.x[0],k:"Which word has a similar meaning to…",s:e.x[2]})});
 if(sv==="all"||sv==="pv")P11X.forEach(e=>{out.push({w:cCl(e.x[0]),k:"Which phrasal verb means…",s:e.x[2]})});
@@ -10126,7 +10169,7 @@ function chChat(){const c=chX(CHT.id);if(!c)return chHub();const z=chS(),N=c.m.l
  if(CHT.typ&&nx&&typeof nx==="string"){const p=chParse(nx,c);if(!p.me&&p.k!=="!")ms+=`<div class="chm them chtyping">${c.g?`<b class="chnm" style="color:${chCol(p.n)}">${esc(p.n)}</b>`:""}<span class="chdots"><i></i><i></i><i></i></span></div>`}
  let foot;
  if(fin)foot=`<div class="chdone">Chat finished ✓ <button data-cht="again">Replay</button></div>`;
- else if(nx&&nx.c){const w=CHT.wrong[c.id+":"+i]||[];foot=`<div class="chpick"><p>Choose your reply:</p>${nx.c.map((o,j)=>`<button class="${w.includes(j)?"bad":""}" data-cht="pick:${j}">${esc(o[0])}</button>`).join("")}${w.length?`<p class="chfb">✗ ${esc(nx.c[w[w.length-1]][2])}</p>`:""}</div>`}
+ else if(nx&&nx.c){const w=CHT.wrong[c.id+":"+i]||[];foot=`<div class="chpick"><p>Choose your reply${window.SROK?" or say it out loud":""}:</p>${window.SROK?`<div class="chmicrow"><button class="chmic" data-cht="mic">🎤 Say it</button><span id="chmicst"></span></div>`:""}${nx.c.map((o,j)=>`<button class="${w.includes(j)?"bad":""}" data-cht="pick:${j}">${esc(o[0])}</button>`).join("")}${w.length?`<p class="chfb">✗ ${esc(nx.c[w[w.length-1]][2])}</p>`:""}</div>`}
  else{const p=chParse(nx,c);foot=`<div class="chcomp"><span class="chinput">${p.me?chHi(p.t):"<i>Tap the arrow to see the next message…</i>"}</span><button class="chsend" data-cht="next" aria-label="${p.me?"Send":"Next message"}"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${p.me?'<path d="M4 3.5 21 12 4 20.5l2.6-8.5z" fill="#fff"/>':'<path d="M4.5 8h15L12 18z" fill="#fff"/>'}</svg></button></div>`}
  const sub=c.g?[...new Set(c.m.filter(x=>typeof x==="string").map(x=>chParse(x,c)).filter(p=>p.k!=="!").map(p=>p.me?"You":p.n))].join(", "):"online";
  return`<p><button class="btn ghost" data-cht="hub">← All chats</button></p>
@@ -10144,7 +10187,7 @@ function chActs(c,z){const F=chFound(c).slice(0,8),allM=Object.values(CHTXT);
  ${F.length?`<section class="chact"><h3><span>1</span>Crack the code</h3><p class="small">What do these mean? Choose the right meaning.</p><ol class="chdec">${dec}</ol></section>`:""}
  <section class="chact"><h3><span>${F.length?2:1}</span>Did you get it?</h3><ol class="chq">${qs}</ol></section>
  <section class="chact"><h3><span>${F.length?3:2}</span>Say it in full</h3><p class="small">Rewrite this chat message in full, standard English.</p><div class="chm me chrwm"><span class="chtx">${esc(c.rw[0])}</span></div><textarea data-chw="${c.id}:rw" rows="2" placeholder="Write it in full English…">${esc(z.w[c.id+":rw"]||"")}</textarea><button class="btn ghost" data-cht="rw">${CHT.rw?"Hide":"Show"} a model answer</button>${CHT.rw?`<p class="chmodel">${esc(c.rw[1])}</p>`:""}</section>
- <section class="chact"><h3><span>${F.length?4:3}</span>Your turn</h3><p>${esc(c.task)}</p><textarea data-chw="${c.id}:t" rows="3" placeholder="Type your message…">${esc(z.w[c.id+":t"]||"")}</textarea><p class="small">Tip: think about who you're writing to. Friends: short, emojis OK. Teachers and adults you don't know well: full words and polite phrases.</p></section>
+ <section class="chact"><h3><span>${F.length?4:3}</span>Your turn</h3><p>${esc(c.task)}</p><textarea data-chw="${c.id}:t" rows="3" placeholder="Type your message…">${esc(z.w[c.id+":t"]||"")}</textarea>${window.CLOUDON?`<button class="btn" data-cl="send:${c.id}">📨 Send to Mr Rasoul</button>`:""}<p class="small">Tip: think about who you're writing to. Friends: short, emojis OK. Teachers and adults you don't know well: full words and polite phrases.</p></section>
  <p class="chnext">${(()=>{const L=CHATS,ix=L.findIndex(x=>x.id===c.id),n=L[ix+1];return n?`<button class="btn" data-cht="open:${n.id}">Next chat: ${esc(n.t)} →</button>`:""})()}</p></div>`}
 
 function chDict(){const K=Object.keys(CHTXT).sort();
@@ -10175,15 +10218,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cht]");if(
  else if(a==="cat"){CHT.cat=r}
  else if(a==="dict"){CHT.v="dict";top=1}
  else if(a==="tone"){CHT.v="tone";CHT.tq=null;top=1}
- else if(a==="tpick"){if(CHT.tp<0){CHT.tp=+r;if(CHTONE[CHT.tq[CHT.ti].i].o[+r][1])CHT.tsc++}}
+ else if(a==="tpick"){if(CHT.tp<0){CHT.tp=+r;SFX.play(CHTONE[CHT.tq[CHT.ti].i].o[+r][1]?"good":"bad");if(CHTONE[CHT.tq[CHT.ti].i].o[+r][1])CHT.tsc++}}
  else if(a==="tnext"){CHT.ti++;CHT.tp=-1}
  else if(a==="open"){CHT.v="chat";CHT.id=r;CHT.i=0;CHT.typ=0;CHT.wrong={};CHT.pk=CHT.pk||{};CHT.rw=0;top=1}
  else if(a==="again"){CHT.i=0;CHT.wrong={};Object.keys(CHT.pk||{}).forEach(k=>{if(k.startsWith(c.id+":"))delete CHT.pk[k]})}
- else if(a==="next"&&!CHT.typ){const nx=c.m[CHT.i],p=chParse(nx,c);if(!p.me&&p.k!=="!"){CHT.typ=1;rerender();chScroll();setTimeout(()=>{CHT.typ=0;CHT.i++;chEnd(c);rerender();chScroll()},650);return}CHT.i++;chEnd(c)}
+ else if(a==="next"&&!CHT.typ){const nx=c.m[CHT.i],p=chParse(nx,c);if(!p.me&&p.k!=="!"){CHT.typ=1;rerender();chScroll();setTimeout(()=>{CHT.typ=0;CHT.i++;SFX.play("msg");chEnd(c);rerender();chScroll()},650);return}CHT.i++;chEnd(c)}
  else if(a==="all"){CHT.pk=CHT.pk||{};while(CHT.i<c.m.length){const x=c.m[CHT.i];if(x.c){const k=c.id+":"+CHT.i;if(CHT.pk[k]==null)CHT.pk[k]=x.c.findIndex(o=>o[1])}CHT.i++}chEnd(c)}
- else if(a==="pick"){const x=c.m[CHT.i],j=+r,k=c.id+":"+CHT.i;CHT.pk=CHT.pk||{};if(x.c[j][1]){if(z.a[k]==null)z.a[k]=(CHT.wrong[k]||[]).length?0:1;CHT.pk[k]=j;CHT.i++;chEnd(c);save()}else{(CHT.wrong[k]=CHT.wrong[k]||[]).push(j)}}
- else if(a==="dec"){const[k,v]=r.split("|");z.a[c.id+":d:"+k]=v;save()}
- else if(a==="q"){const[k,j]=r.split(":");z.a[c.id+":q"+k]=+j;save()}
+ else if(a==="pick"){SFX.play(c.m[CHT.i].c[+r][1]?"good":"bad");const x=c.m[CHT.i],j=+r,k=c.id+":"+CHT.i;CHT.pk=CHT.pk||{};if(x.c[j][1]){if(z.a[k]==null)z.a[k]=(CHT.wrong[k]||[]).length?0:1;CHT.pk[k]=j;CHT.i++;chEnd(c);save()}else{(CHT.wrong[k]=CHT.wrong[k]||[]).push(j)}}
+ else if(a==="dec"){const[k,v]=r.split("|");SFX.play(v===CHTXT[k]?"good":"bad");z.a[c.id+":d:"+k]=v;save()}
+ else if(a==="q"){const[k,j]=r.split(":");SFX.play(+j===c.q[+k][2]?"good":"bad");z.a[c.id+":q"+k]=+j;save()}
  else if(a==="rw"){CHT.rw=!CHT.rw}
  rerender();if(top){scrollTo(0,0)}else if(CHT.v==="chat")chScroll()});
 
@@ -10326,15 +10369,16 @@ function fnView(){const T=fnT(),k=T[0],L=T[4];fnOrd(k);const c=fnCur(k),D=CHT.fd
  else if(k==="wyr")foot=`<div class="chpick"><p>Choose:</p>${[0,1].map(j=>`<button data-cht="fpick:${j}">${esc(L[c.i][j])}</button>`).join("")}</div>`;
  else{const it=L[c.i];foot=`<div class="chpick"><p>Your answer:</p>${fnOpts(k,it).map(j=>`<button class="${c.w.includes(j)?"bad":""}" data-cht="fpick:${j}">${esc(it[1][j])}</button>`).join("")}${c.w.length?`<p class="chfb">✗ Not quite. Try again!</p>`:""}</div>`}
  const mem=k==="jokes"?"Dad, Mum, Jack, Lucy, Gran, Grandpa Joe, You":k==="riddles"?"Gran, Grandpa Joe, Lucy, You":k==="emoji"?"Jack, Lucy, Max, You":"Mum, Dad, Jack, Lucy, Gran, You";
- return`<p><button class="btn ghost" data-cht="hub">← All chats</button></p><h2>Fun zone</h2><p class="lead">Dad jokes, riddles and games, chat-style. Every joke and riddle comes with an explanation, so you learn the English wordplay behind it.</p>
+ return`<p><button class="btn ghost" data-cht="hub">← All chats</button></p><h2>Fun zone <button class="btn ghost fnmus" data-cht="fmus">♪ Music: ${MUS.on?"on":"off"}</button></h2><p class="lead">Dad jokes, riddles and games, chat-style. Every joke and riddle comes with an explanation, so you learn the English wordplay behind it.</p>
  <div class="chchips fnchips">${FUNT.map(t=>`<button class="${t[0]===k?"on":""}" data-cht="ftab:${t[0]}">${esc(t[1])} <small>${(CHT.fd[t[0]]||[]).length}/${t[4].length}</small></button>`).join("")}</div>
  <div class="chphone"><div class="chhead"><button data-cht="hub" aria-label="Back">←</button>${chAv(T[2],"grp")}<span><b>${esc(T[2])}</b><small>${esc(mem)}</small></span></div><div class="chbody" id="chbody">${body}</div>${foot}</div><div id="chtip" class="chtipbox" hidden></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cht]");if(!b)return;const s=b.dataset.cht,a=s.split(":")[0],r=s.slice(a.length+1);
- if(!/^f(un|tab|joke|pick|next|reset)$/.test(a))return;e.preventDefault();e.stopImmediatePropagation();const k=CHT.ft,c=CHT.fc[k];
+ if(!/^f(un|tab|joke|pick|next|reset|mus)$/.test(a))return;e.preventDefault();e.stopImmediatePropagation();const k=CHT.ft,c=CHT.fc[k];
+ if(a==="fmus"){MUS.on?MUS.stop():MUS.start();b.textContent="♪ Music: "+(MUS.on?"on":"off");return}
  if(a==="fun"){CHT.v="fun";rerender();scrollTo(0,0);chScroll();return}
  if(a==="ftab")CHT.ft=r;
- else if(a==="fjoke"&&c){c.st=1;c.say=["Tell me! 😄","idk, what? 🤷","Oh no, not again 🙄"][+r]}
- else if(a==="fpick"&&c){const it=fnT()[4][c.i];if(k==="wyr"){c.pk=+r;c.st=1}else if(+r===it[2])c.st=1;else if(!c.w.includes(+r))c.w.push(+r)}
+ else if(a==="fjoke"&&c){SFX.play("pop");c.st=1;c.say=["Tell me! 😄","idk, what? 🤷","Oh no, not again 🙄"][+r]}
+ else if(a==="fpick"&&c){const it=fnT()[4][c.i];SFX.play(k==="wyr"||+r===it[2]?"good":"bad");if(k==="wyr"){c.pk=+r;c.st=1}else if(+r===it[2])c.st=1;else if(!c.w.includes(+r))c.w.push(+r)}
  else if(a==="fnext"&&c){CHT.fd[k].push(c);CHT.fc[k]=null}
  else if(a==="freset"){CHT.fd[k]=[];CHT.fc[k]=null;CHT.fo[k]=null}
  rerender();chScroll()},true);
@@ -10410,13 +10454,13 @@ XG.drop=()=>{try{WD.best=+localStorage.getItem("wd_best")||WD.best}catch(e){}
 const load=()=>loading||(loading=new Promise(r=>{if(window.Matter)return r(window.Matter);const s=document.createElement("script");s.src="matter.min.js";s.onload=()=>r(window.Matter||null);s.onerror=()=>r(null);document.head.appendChild(s)}));
 const $=id=>document.getElementById(id);
 function stop(){if(!G)return;M.Runner.stop(G.run);M.Engine.clear(G.eng);M.Events.off(G.eng);G.mouse&&M.Mouse.clearSourceEvents(G.mouse);cancelAnimationFrame(G.raf);clearInterval(G.chk);G=null}
-const wstats=()=>{const e=$("wdstat");if(!e)return;e.innerHTML=PXM.mode===2?PXM.names.map((n,i)=>`<span class="${PXM.turn===i?"on":""}">${esc(n)} <b>${PXM.sc[i]}</b></span>`).join("")+`<span>Round <b>${Math.min(PXM.played+1,6)}/6</b></span>`:`<span>Round <b>${WD.round||1}</b></span><span>Score <b>${WD.score}</b></span><span>Best <b>${WD.best}</b></span>`};
-const add=n=>{if(PXM.mode===2)PXM.sc[PXM.turn]=Math.max(0,PXM.sc[PXM.turn]+n);else WD.score=Math.max(0,WD.score+n);wstats()};
+const wstats=()=>{const e=$("wdstat");if(!e)return;e.innerHTML=PXM.mode===2?PXM.names.map((n,i)=>`<span class="${PXM.turn===i?"on":""}">${esc(n)} <b>${PXM.sc[i]}</b></span>`).join("")+`<span>Round <b>${Math.min(PXM.played+1,6)}/6</b></span>`:`<span>Round <b>${WD.round||1}</b></span><span>Score <b>${WD.score}</b></span><span>Best <b>${WD.best}</b></span>${window.CLOUDON&&WD.score>0?`<span class="xsave"><button data-cl="save:drop:${WD.score}">🏆 Save</button></span>`:""}`};
+const add=n=>{SFX.play(n>0?"good":"bad");if(PXM.mode===2)PXM.sc[PXM.turn]=Math.max(0,PXM.sc[PXM.turn]+n);else WD.score=Math.max(0,WD.score+n);wstats()};
 function msg(t,cls){const m=$("wdmsg");if(!m)return;m.className="wdmsg "+(cls||"");m.innerHTML=t;m.hidden=false;clearTimeout(msg.h);msg.h=setTimeout(()=>{m.hidden=true},1400)}
 function round(){const box=host;if(!box)return;stop();
  [...box.querySelectorAll(".wdb,.wdc")].forEach(e=>e.remove());$("wdnext").hidden=true;$("wdskip").hidden=false;
  if(!WD.ord||!WD.ord.length)WD.ord=wdShuf(WDSETS.map((_,i)=>i));
- const S=WDSETS[WD.ord.shift()];WD.round++;wstats();if(PXM.mode===2)setTimeout(()=>msg(`${esc(PXM.names[PXM.turn])}’s turn!`,"turn"),50);$("wdprompt").innerHTML=S.p;
+ const S=WDSETS[WD.ord.shift()];WD.round++;wstats();if(PXM.mode===2)setTimeout(()=>{msg(`${esc(PXM.names[PXM.turn])}’s turn!`,"turn");SFX.play("turn")},50);$("wdprompt").innerHTML=S.p;
  const ys=wdShuf(S.y).slice(0,4),ns=wdShuf(S.n).slice(0,4),words=wdShuf([...ys.map(w=>[w,1]),...ns.map(w=>[w,0])]);
  const W=box.clientWidth,H=box.clientHeight,{Engine,Runner,Bodies,Body,Composite,Mouse,MouseConstraint,Events}=M;
  const eng=Engine.create({gravity:{y:1}}),run=Runner.create();
@@ -10441,7 +10485,7 @@ function round(){const box=host;if(!box)return;stop();
     else if(!it.ok&&!it.wt){it.wt=1;it.el.classList.add("bad");add(-5);msg("✗ "+it.w+" doesn't belong","bad");
      Body.setVelocity(b,{x:-(8+Math.random()*4),y:-16});Body.setAngularVelocity(b,(Math.random()-.5)*.5);setTimeout(()=>{it.wt=0;it.el.classList.remove("bad")},1200)}}
    if(b.position.y>H+200){Body.setPosition(b,{x:60+Math.random()*(jx-120),y:-60});Body.setVelocity(b,{x:0,y:0})}});
-  if(left===0&&!G.done){G.done=1;if(PXM.mode===1&&WD.score>WD.best){WD.best=WD.score;try{localStorage.setItem("wd_best",WD.best)}catch(e){}}
+  if(left===0&&!G.done){G.done=1;SFX.play("win");if(PXM.mode===1&&WD.score>WD.best){WD.best=WD.score;try{localStorage.setItem("wd_best",WD.best)}catch(e){}}
    msg("Round complete! 🎉","good win");for(let k=0;k<26;k++)setTimeout(()=>burst(jx+jw/2,H-jh,["#f25c54","#ffd23f","#2f9e44","#1d4ed8","#ae3ec9"][k%5],1),k*35);
    $("wdnext").hidden=false;$("wdnext").textContent=PXM.mode===2?(PXM.played>=5?"See the winner →":"Next player →"):"Next round →";$("wdskip").hidden=true}},250);
  const draw=()=>{if(!G)return;items.forEach(it=>{const p=it.b.position;it.el.style.transform=`translate(${p.x-it.bw/2}px,${p.y-it.bh/2}px) rotate(${it.b.angle}rad)`});
@@ -10458,7 +10502,7 @@ function check(){const b=$("wdbox");
  $("wdshake").onclick=shake;$("wdskip").onclick=()=>{WD.round--;round()};$("wdnext").onclick=()=>{if(PXM.mode===2){PXM.played++;if(PXM.played>=6){wfinal(b);return}PXM.turn^=1}round()};
  wstats();load().then(m=>{M=m;if(!M){$("wdprompt").textContent="The physics engine couldn't load. Please refresh the page.";return}if(host===b)wpick(b)})}
 function wpick(b){b.querySelectorAll("[data-pm]").forEach(bt=>bt.onclick=()=>{PXM.mode=+bt.dataset.pm;PXM.names=[($("pxn1").value||"Player 1").trim(),($("pxn2").value||"Player 2").trim()];PXM.sc=[0,0];PXM.turn=0;PXM.played=0;$("pxmode").remove();WD.round=0;WD.score=0;round()})}
-function wfinal(b){stop();[...b.querySelectorAll(".wdb,.wdc")].forEach(e=>e.remove());const [x,y]=PXM.sc,t=x===y?"It's a draw! 🤝":`🏆 ${esc(PXM.names[x>y?0:1])} wins!`;wstats();$("wdprompt").textContent="Game over!";$("wdnext").hidden=true;$("wdskip").hidden=false;
+function wfinal(b){stop();{const[x,y]=PXM.sc;TROPHY(x===y?"It's a draw!":PXM.names[x>y?0:1]+" wins!",x+" – "+y)}[...b.querySelectorAll(".wdb,.wdc")].forEach(e=>e.remove());const [x,y]=PXM.sc,t=x===y?"It's a draw! 🤝":`🏆 ${esc(PXM.names[x>y?0:1])} wins!`;wstats();$("wdprompt").textContent="Game over!";$("wdnext").hidden=true;$("wdskip").hidden=false;
  b.insertAdjacentHTML("beforeend",pxPick(`<div class="pxwin"><h4>${t}</h4><p>${esc(PXM.names[0])}: <b>${x}</b> · ${esc(PXM.names[1])}: <b>${y}</b></p></div>`,6));wpick(b)}
 let raf=0;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check()})}).observe(document.body,{childList:true,subtree:true});
 })();
@@ -10481,8 +10525,8 @@ const pxView=k=>`<div class="panel soft grgame wdgame pxgame"><div class="wdtop"
 const load=()=>loading||(loading=new Promise(r=>{if(window.Matter)return r(window.Matter);const s=document.createElement("script");s.src="matter.min.js";s.onload=()=>r(window.Matter||null);s.onerror=()=>r(null);document.head.appendChild(s)}));
 const $=id=>document.getElementById(id);
 const msg=(t,c)=>{const m=$("pxmsg");if(!m)return;m.className="wdmsg "+(c||"");m.innerHTML=t;m.hidden=false;clearTimeout(msg.h);msg.h=setTimeout(()=>m.hidden=true,1600)};
-const stats=()=>{const e=$("pxstat");if(!e)return;e.innerHTML=PXM.mode===2?PXM.names.map((n,i)=>`<span class="${PXM.turn===i?"on":""}">${esc(n)} <b>${PXM.sc[i]}</b></span>`).join("")+`<span>Round <b>${Math.min(PXM.played+1,PXM.total)}/${PXM.total}</b></span>`:`<span>Round <b>${P?P.round:1}</b></span><span>Score <b>${P?P.score:0}</b></span>`};
-const sc=n=>{if(PXM.mode===2)PXM.sc[PXM.turn]=Math.max(0,PXM.sc[PXM.turn]+n);else P.score=Math.max(0,P.score+n);stats()};
+const stats=()=>{const e=$("pxstat");if(!e)return;e.innerHTML=PXM.mode===2?PXM.names.map((n,i)=>`<span class="${PXM.turn===i?"on":""}">${esc(n)} <b>${PXM.sc[i]}</b></span>`).join("")+`<span>Round <b>${Math.min(PXM.played+1,PXM.total)}/${PXM.total}</b></span>`:`<span>Round <b>${P?P.round:1}</b></span><span>Score <b>${P?P.score:0}</b></span>${window.CLOUDON&&P&&P.score>0?`<span class="xsave"><button data-cl="save:${P.k}:${P.score}">🏆 Save</button></span>`:""}`};
+const sc=n=>{SFX.play(n>0?"good":n<0?"bad":"pop");if(PXM.mode===2)PXM.sc[PXM.turn]=Math.max(0,PXM.sc[PXM.turn]+n);else P.score=Math.max(0,P.score+n);stats()};
 function stop(){if(!P)return;try{M.Runner.stop(P.run);M.Events.off(P.eng);M.Engine.clear(P.eng);P.mouse&&M.Mouse.clearSourceEvents(P.mouse)}catch(e){}cancelAnimationFrame(P.raf);P.tm.forEach(clearTimeout);P.iv.forEach(clearInterval);P.box&&[...P.box.querySelectorAll(".pxs,.wdc,svg.pxband")].forEach(e=>e.remove());P=null}
 function world(box,k,opt={}){const W=box.clientWidth,H=box.clientHeight,eng=M.Engine.create({gravity:{x:0,y:opt.g??1}}),run=M.Runner.create();
  const p={k,box,W,H,eng,run,spr:[],tm:[],iv:[],raf:0,score:P?P.score:0,round:P?P.round:0,conf:[]};
@@ -10506,7 +10550,7 @@ const nextRound=()=>{const k=P.k,s=P.score,r=P.round,o=P.ord;stop();
  if(PXM.mode===2){PXM.played++;if(PXM.played>=PXM.total){final(k,o);return}PXM.turn^=1}
  start(host,k,{score:s,round:r,ord:o})};
 const skipRound=()=>{if(PXM.mode!==2)P.round--;nextRound()};
-function final(k,o){const [a,b]=PXM.sc,w=a===b?"It's a draw! 🤝":`🏆 ${esc(PXM.names[a>b?0:1])} wins!`;stats();
+function final(k,o){const [a,b]=PXM.sc,w=a===b?"It's a draw! 🤝":`🏆 ${esc(PXM.names[a>b?0:1])} wins!`;stats();SFX.play("win");TROPHY(a===b?"It's a draw!":PXM.names[a>b?0:1]+" wins!",a+" – "+b);
  host.insertAdjacentHTML("beforeend",pxPick(`<div class="pxwin"><h4>${w}</h4><p>${esc(PXM.names[0])}: <b>${a}</b> · ${esc(PXM.names[1])}: <b>${b}</b></p></div>`));$("pxq").textContent="Game over!";btns("");bindPick(host,k,o)}
 function bindPick(box,k,o){box.querySelectorAll("[data-pm]").forEach(bt=>bt.onclick=()=>{PXM.mode=+bt.dataset.pm;PXM.names=[($("pxn1").value||"Player 1").trim(),($("pxn2").value||"Player 2").trim()];PXM.sc=[0,0];PXM.turn=0;PXM.played=0;$("pxmode").remove();start(box,k,{score:0,round:0,ord:o})})}
 
@@ -10535,7 +10579,7 @@ function gBowl(p){const [q,opts]=pick("bowl"),ans=opts[0],W=p.W,H=p.H,o=pxShuf(o
  const bs=sprite(p,ball,"pxball","",44,44);
  const pins=o.map((w,i)=>{const r=Math.max(36,Math.min(52,14+w.length*4.2));const x=W*(i+1)/(o.length+1),y=110;const b=M.Bodies.circle(x,y,r,{frictionAir:.08,restitution:.5,density:.002});M.Composite.add(p.eng.world,b);return{w,b,s:sprite(p,b,"pxpin",`<span>${w}</span>`,r*2,r*2)}});
  let done=0;const reset=()=>{M.Body.setPosition(ball,{x:W/2,y:H-60});M.Body.setVelocity(ball,{x:0,y:0})};
- M.Events.on(p.eng,"collisionStart",e=>{if(done)return;for(const pr of e.pairs){const other=pr.bodyA===ball?pr.bodyB:pr.bodyB===ball?pr.bodyA:null;const pin=other&&pins.find(x=>x.b===other);if(!pin)continue;done=1;
+ M.Events.on(p.eng,"collisionStart",e=>{if(done)return;for(const pr of e.pairs){const other=pr.bodyA===ball?pr.bodyB:pr.bodyB===ball?pr.bodyA:null;const pin=other&&pins.find(x=>x.b===other);if(!pin)continue;done=1;SFX.play("crash");
   if(pin.w===ans){pin.s.el.classList.add("good");sc(10);msg("Strike! ✓ "+ans,"good win");confetti(p,pin.b.position.x,pin.b.position.y)}else{pin.s.el.classList.add("bad");pins.find(x=>x.w===ans).s.el.classList.add("good");msg(`✗ It's “${ans}”`,"bad")}
   later(nextRound,1900);break}});
  p.iv.push(setInterval(()=>{if(done||p.mc.body===ball)return;if(ball.position.y<-40||ball.position.y>H+40||ball.position.x<-40||ball.position.x>W+40)reset();else if(ball.speed<.15&&ball.position.y<H-120){reset();msg("Missed! Try again")}},500));
@@ -10551,7 +10595,7 @@ function gCat(p){const [q,opts]=pick("cat"),ans=opts[0],W=p.W,H=p.H,o=pxShuf(opt
  load();
  const towers=o.map((w,i)=>{const x=W*(.52+i*.18),n=i===1?3:i===0?1:2,parts=[];for(let k=0;k<n;k++){const c=M.Bodies.rectangle(x,H-20-k*40,40,40,{friction:.8,density:.002});M.Composite.add(p.eng.world,c);parts.push(c);sprite(p,c,"pxcrate","",40,40)}
   const [bw,bh]=measure(p,"wdb pxt",w);const t=M.Bodies.rectangle(x,H-40*n-bh/2-2,bw,bh,{chamfer:{radius:8},friction:.8,density:.0015});M.Composite.add(p.eng.world,t);return{w,b:t,s:sprite(p,t,"wdb pxt",w,bw,bh)}});
- M.Events.on(p.eng,"afterUpdate",()=>{if(!flying&&p.mouse.button===-1&&(rock.position.x>ax+20||rock.position.y<ay-20)){flying=1;M.Composite.remove(p.eng.world,elastic);elastic=null;const r=rock;later(()=>{if(!done&&rock===r){unsprite(p,r._s);load();msg("Missed! Reloaded")}},3200)}});
+ M.Events.on(p.eng,"afterUpdate",()=>{if(!flying&&p.mouse.button===-1&&(rock.position.x>ax+20||rock.position.y<ay-20)){flying=1;SFX.play("whoosh");M.Composite.remove(p.eng.world,elastic);elastic=null;const r=rock;later(()=>{if(!done&&rock===r){unsprite(p,r._s);load();msg("Missed! Reloaded")}},3200)}});
  M.Events.on(p.eng,"collisionStart",e=>{if(done)return;for(const pr of e.pairs){const other=pr.bodyA===rock?pr.bodyB:pr.bodyB===rock?pr.bodyA:null;const t=other&&towers.find(x=>x.b===other);if(!t)continue;done=1;
   if(t.w===ans){t.s.el.classList.add("good");sc(10);msg("Direct hit! ✓ "+ans,"good win");confetti(p,t.b.position.x,t.b.position.y)}else{t.s.el.classList.add("bad");towers.find(x=>x.w===ans).s.el.classList.add("good");msg(`✗ It's “${ans}”`,"bad")}
   later(nextRound,2200);break}});
@@ -10599,11 +10643,132 @@ function gPin(p){const [q,opts]=pick("pin"),ans=opts[0],W=p.W,H=p.H,o=pxShuf(opt
 
 const G={stack:gStack,bowl:gBowl,cat:gCat,scale:gScale,pin:gPin};
 function start(box,k,keep={}){const opt=k==="bowl"?{g:0,mask:2,roof:1}:k==="cat"?{mask:2}:k==="pin"?{g:.9,mask:0}:{};
- P=world(box,k,opt);if(keep.score!=null){P.score=keep.score;P.round=keep.round;P.ord=keep.ord}P.round++;$("pxmsg").hidden=true;box.style.transform="";G[k](P);stats();if(PXM.mode===2)msg(`${esc(PXM.names[PXM.turn])}’s turn!`,"turn")}
+ P=world(box,k,opt);if(keep.score!=null){P.score=keep.score;P.round=keep.round;P.ord=keep.ord}P.round++;$("pxmsg").hidden=true;box.style.transform="";G[k](P);stats();if(PXM.mode===2){msg(`${esc(PXM.names[PXM.turn])}’s turn!`,"turn");SFX.play("turn")}}
 function check(){const b=document.getElementById("pxbox");if(!b){if(P)stop();host=null;return}if(b===host)return;if(P)stop();host=b;
  $("pxq").textContent="Choose 1 or 2 players to start";stats();load().then(m=>{M=m;if(!M){$("pxq").textContent="The physics engine couldn't load. Please refresh the page.";return}if(host===b)bindPick(b,b.dataset.k,null)})}
 let raf=0;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check()})}).observe(document.body,{childList:true,subtree:true});
 })();
+
+
+/* ===== Extras: install (PWA), sound, speaking mic, motion, sharing, leaderboards, visitor stats ===== */
+const CLOUD={sbUrl:"",sbKey:"",gc:""};
+const SITE="https://rasouljafarinejad-commits.github.io/study-commons/";
+const ONGH=/github\.io$/.test(location.hostname)||location.hostname==="localhost";
+const XRM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.CLOUDON=!!(CLOUD.sbUrl&&CLOUD.sbKey);
+
+/* ---------- Sound effects ---------- */
+const SFX=(()=>{let ctx=null,muted=false;try{muted=localStorage.getItem("sfx")==="off"}catch(e){}
+ const ac=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+ const tone=(f,t0,d,type="sine",vol=.15,f2)=>{const c=ac(),t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.03)};
+ const noise=(d,vol,f1,f2)=>{const c=ac(),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type="bandpass";fl.Q.value=.8;fl.frequency.setValueAtTime(f1,c.currentTime);fl.frequency.exponentialRampToValueAtTime(f2,c.currentTime+d);const g=c.createGain();g.gain.value=vol;s.connect(fl).connect(g).connect(c.destination);s.start()};
+ const S={good:()=>{tone(880,0,.15,"triangle",.17);tone(1320,.09,.28,"triangle",.15)},bad:()=>tone(210,0,.28,"square",.05,130),pop:()=>tone(620,0,.08,"sine",.12,950),msg:()=>tone(1050,0,.07,"sine",.05,1300),
+  whoosh:()=>noise(.45,.6,300,3200),crash:()=>{noise(.55,.8,2400,300);tone(110,0,.25,"triangle",.14,55)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.4,"triangle",.15)),turn:()=>{tone(660,0,.12,"sine",.09);tone(880,.1,.18,"sine",.09)}};
+ return{play(n){if(muted||!S[n])return;try{const c=ac();if(c.state==="suspended")c.resume();S[n]()}catch(e){}},tone,ac,get muted(){return muted},set(v){muted=v;try{localStorage.setItem("sfx",v?"off":"on")}catch(e){}if(v)MUS.stop()}}})();
+window.SFX=SFX;
+/* gentle background music for the Fun zone */
+const MUS=(()=>{let iv=null,step=0;const N=[523,587,659,784,880,1047,784,659],B=[131,175,196,165];
+ return{get on(){return!!iv},start(){if(iv||SFX.muted)return;try{SFX.ac().resume()}catch(e){}iv=setInterval(()=>{try{if(step%2===0)SFX.tone(N[(step*3+Math.floor(step/4))%N.length],0,.5,"sine",.035);if(step%8===0)SFX.tone(B[(step/8)%B.length],0,1.4,"triangle",.045);step++}catch(e){}},260)},stop(){clearInterval(iv);iv=null}}})();
+
+setInterval(()=>{if(MUS.on&&!document.querySelector(".fnchips"))MUS.stop()},1000);
+/* ---------- Trophy celebration ---------- */
+window.TROPHY=(t,sub="")=>{if(XRM)return;const o=document.createElement("div");o.className="trophy";o.innerHTML=`<div class="trays"></div><div class="tcup">🏆</div><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:""}`;document.body.appendChild(o);o.onclick=()=>o.remove();setTimeout(()=>o.classList.add("out"),2600);setTimeout(()=>o.remove(),3200)};
+
+/* ---------- Speech recognition ---------- */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;window.SROK=!!SRC;
+const srNorm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+function listen(onText,onEnd){if(!SRC){onEnd("nosupport");return null}const r=new SRC();r.lang="en-GB";r.interimResults=true;r.maxAlternatives=1;let last="";
+ r.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;last=t;onText(t)};r.onerror=e=>{onEnd(e.error==="not-allowed"?"blocked":e.error)};r.onend=()=>onEnd(null,last);try{r.start()}catch(e){onEnd("busy")}return r}
+const srMatch=(target,heard)=>{const T=srNorm(target).split(" ").filter(Boolean),H=srNorm(heard).split(" ").filter(Boolean),bag={};H.forEach(w=>bag[w]=(bag[w]||0)+1);
+ const ok=T.map(w=>{if(bag[w]){bag[w]--;return 1}return 0});return{T,ok,score:T.length?ok.reduce((a,b)=>a+b,0)/T.length:0}};
+/* Chatterbox: say your reply */
+document.addEventListener("click",e=>{const b=e.target.closest('[data-cht="mic"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const st=document.getElementById("chmicst"),opts=[...document.querySelectorAll('[data-cht^="pick:"]')];if(b.classList.contains("on"))return;b.classList.add("on");b.textContent="🎙️ Listening…";st.textContent="";
+ listen(t=>{st.textContent="I hear: "+t},(err,last)=>{b.classList.remove("on");b.textContent="🎤 Say it";
+  if(err){st.textContent=err==="nosupport"?"Speaking isn't supported in this browser. Try Chrome.":err==="blocked"?"Please allow the microphone, then try again.":err==="no-speech"?"I didn't hear anything. Try again!":"";return}
+  if(!last)return;let best=-1,bs=0;opts.forEach((o,j)=>{const s=srMatch(o.textContent,last).score;if(s>bs){bs=s;best=j}});
+  if(bs>=.5&&opts[best]){st.textContent="";opts[best].click()}else st.textContent=`I heard “${last}”. Try again, or tap a reply.`})},true);
+
+/* ---------- Read Aloud (Speaking) ---------- */
+const RASETS=[["Everyday sentences",["I have never been to London.","She always drinks tea in the morning.","Where did you buy those shoes?","We are going to the cinema tonight.","What time does the film start?","How long have you been waiting?","Could you say that again, please?","I'm looking forward to the holidays."]],
+["Tricky sounds",["I think three thin things are enough.","This is the thing that they wanted.","Very well, we will visit the village.","The red lorry is really rather long.","She sells sea shells by the sea shore.","Which witch wished for a wristwatch?","Thank you for the thoughtful birthday present.","Would you like a warm vanilla waffle?"]],
+["Tongue twisters",["Red lorry, yellow lorry.","Peter Piper picked a peck of pickled peppers.","How much wood would a woodchuck chuck?","Fresh fried fish, fish fresh fried.","Unique New York, you know you need unique New York.","Six slippery snails slid slowly seaward."]],
+["Chat replies",["Sorry, I didn't catch that. Could you say it again?","No problem, see you at seven!","Thanks so much, that's really kind of you.","I'm so sorry I'm late, the bus didn't come.","Congratulations! You totally deserve it.","Do you fancy going to the park later?"]]];
+const RA={v:false,set:0,i:0,heard:"",res:null,busy:0};
+const raBest=()=>{try{return JSON.parse(localStorage.getItem("ra_best")||"{}")}catch(e){return{}}};
+function raView(){const S=RASETS[RA.set],s=S[1][RA.i],B=raBest(),k=RA.set+":"+RA.i,r=RA.res;
+ return`<p><button class="btn ghost" data-ra="exit">← Back to Speaking</button></p><div class="rahero"><h2>Read Aloud</h2><p>Listen, then read the sentence out loud. The app hears you and shows which words came through clearly.</p></div>
+ ${SRC?"":`<p class="ranote">Your browser can't listen yet. Open the app in <b>Chrome</b> (on a computer or Android) to use the microphone. You can still press Listen.</p>`}
+ <div class="chchips">${RASETS.map((x,i)=>`<button class="${i===RA.set?"on":""}" data-ra="set:${i}">${esc(x[0])}</button>`).join("")}</div>
+ <div class="racard"><div class="rameta">${RA.i+1} of ${S[1].length}${B[k]!=null?` · Best: ${B[k]}%`:""}</div>
+ <p class="rasent">${r?r.T.map((w,j)=>`<span class="${r.ok[j]?"ok":"miss"}">${esc(s.split(/\s+/)[j]||w)}</span>`).join(" "):esc(s)}</p>
+ <div class="raheard">${RA.busy?"🎙️ Listening… "+esc(RA.heard):RA.heard?"I heard: “"+esc(RA.heard)+"”":""}</div>
+ ${r?`<div class="rascore"><b>${Math.round(r.score*100)}%</b> ${r.score>=.95?"Perfect! 🌟🌟🌟":r.score>=.75?"Great! 🌟🌟":r.score>=.5?"Good try! 🌟":"Keep practising!"}</div>`:""}
+ <div class="rabtns"><button class="btn ghost" data-ra="say">🔊 Listen</button><button class="btn ${RA.busy?"on":""}" data-ra="mic">${RA.busy?"🎙️ Listening…":"🎤 Read it"}</button><button class="btn ghost" data-ra="next">Next ▸</button></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ra]");if(!b)return;e.preventDefault();const[a,v]=b.dataset.ra.split(":");
+ if(a==="open"){RA.v=true;RA.res=null;RA.heard="";rerender();scrollTo(0,0);return}
+ if(a==="exit"){RA.v=false;rerender();scrollTo(0,0);return}
+ if(a==="set"){RA.set=+v;RA.i=0;RA.res=null;RA.heard="";rerender();return}
+ if(a==="next"){RA.i=(RA.i+1)%RASETS[RA.set][1].length;RA.res=null;RA.heard="";rerender();return}
+ const s=RASETS[RA.set][1][RA.i];
+ if(a==="say"){window.SAY&&window.SAY(s);return}
+ if(a==="mic"&&!RA.busy){RA.busy=1;RA.heard="";RA.res=null;rerender();
+  listen(t=>{RA.heard=t;const h=document.querySelector(".raheard");if(h)h.textContent="🎙️ Listening… "+t},(err,last)=>{RA.busy=0;
+   if(err){RA.heard=err==="nosupport"?"":err==="blocked"?"(Please allow the microphone in your browser.)":err==="no-speech"?"(I didn't hear anything. Try again!)":"";rerender();return}
+   RA.heard=last||"";if(last){RA.res=srMatch(s,last);const k=RA.set+":"+RA.i,B=raBest(),p=Math.round(RA.res.score*100);if(B[k]==null||p>B[k]){B[k]=p;try{localStorage.setItem("ra_best",JSON.stringify(B))}catch(e){}}SFX.play(p>=75?"good":"bad")}
+   rerender()})}});
+
+/* ---------- Motion: page transitions + magazine page flip ---------- */
+addEventListener("hashchange",()=>{const v=document.getElementById("view");if(!v||XRM)return;v.classList.remove("vt-in");void v.offsetWidth;v.classList.add("vt-in")});
+(()=>{let sig="";new MutationObserver(()=>{if(XRM)return;const st=document.querySelector(".mgstage");if(!st){sig="";return}const f=st.firstElementChild;if(!f)return;
+ const s=f.className+"|"+(f.textContent||"").slice(0,60);if(s===sig)return;const old=sig;sig=s;if(!old||f.classList.contains("mgcover")||/mgsoon/.test(f.className))return;
+ f.classList.remove("mgflip");void f.offsetWidth;f.classList.add("mgflip");SFX.play("whoosh")}).observe(document.getElementById("view")||document.body,{childList:true,subtree:true})})();
+
+/* ---------- Dock: sound, share, install ---------- */
+(()=>{const d=document.createElement("div");d.className="xdock";d.innerHTML=`<button type="button" id="xsnd" title="Sound effects"></button><button type="button" id="xshare" title="Share this page">🔗</button><button type="button" id="xinst" title="Install the app" hidden>⬇</button>`;document.body.appendChild(d);
+ const snd=document.getElementById("xsnd"),paint=()=>{snd.textContent=SFX.muted?"🔇":"🔊";snd.setAttribute("aria-label",SFX.muted?"Sound off":"Sound on")};paint();snd.onclick=()=>{SFX.set(!SFX.muted);paint();SFX.play("pop")};
+ document.getElementById("xshare").onclick=shareOpen;
+ /* install */
+ let bip=null;const inst=document.getElementById("xinst"),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;inst.hidden=false});
+ if(ONGH&&ios&&!standalone)inst.hidden=false;
+ inst.onclick=async()=>{if(bip){bip.prompt();await bip.userChoice.catch(()=>0);bip=null;inst.hidden=true}else modal(`<h3>Install The Study Commons</h3><ol class="xsteps"><li>Tap the <b>Share</b> button <span class="xios">⎋</span> at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app appears on your home screen with the İSTEK logo.</li></ol>`)};
+ addEventListener("appinstalled",()=>{inst.hidden=true;TROPHY("App installed!","Find it on your home screen")});
+ if(ONGH&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+function modal(h){const o=document.createElement("div");o.className="xmodal";o.innerHTML=`<div class="xmbox" role="dialog" aria-modal="true"><button class="xmx" aria-label="Close">✕</button>${h}</div>`;document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.closest(".xmx"))o.remove()};return o}
+let QRL=null;const qrLoad=()=>QRL||(QRL=new Promise(r=>{if(window.qrcode)return r(window.qrcode);const s=document.createElement("script");s.src="qrcode.js";s.onload=()=>r(window.qrcode);s.onerror=()=>r(null);document.head.appendChild(s)}));
+async function shareOpen(){const url=SITE+(location.hash||""),title=document.title;const o=modal(`<h3>Share this page</h3><p class="small">Scan the code, or copy the link. Great for the classroom wall or ManageBac.</p><div class="xqr" id="xqr">…</div><input class="xurl" readonly value="${esc(url)}"><div class="xmb"><button class="btn" id="xcopy">Copy link</button>${navigator.share?`<button class="btn ghost" id="xns">Share…</button>`:""}<button class="btn ghost" id="xdl">Download QR</button></div>`);
+ const q=await qrLoad(),box=o.querySelector("#xqr");let cv=null;if(q){const qr=q(0,"M");qr.addData(url);qr.make();const n=qr.getModuleCount(),sz=8,m=4;cv=document.createElement("canvas");cv.width=cv.height=(n+m*2)*sz;const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#2d1b69";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))c.fillRect((x+m)*sz,(y+m)*sz,sz,sz);box.innerHTML="";box.appendChild(cv)}else box.textContent="QR code couldn't load.";
+ o.querySelector("#xcopy").onclick=async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent="Copied ✓"}catch(x){o.querySelector(".xurl").select()}};
+ const ns=o.querySelector("#xns");if(ns)ns.onclick=()=>navigator.share({title,url}).catch(()=>0);
+ o.querySelector("#xdl").onclick=()=>{if(!cv)return;const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="study-commons-qr.png";a.click()}}
+
+/* ---------- Class leaderboards + send answers (needs the free online database) ---------- */
+const CLASSES=["11E","11F","12E","12F","Other"];
+const cloudReq=async(path,opt={})=>{const r=await fetch(CLOUD.sbUrl.replace(/\/$/,"")+"/rest/v1/"+path,{...opt,headers:{apikey:CLOUD.sbKey,Authorization:"Bearer "+CLOUD.sbKey,"Content-Type":"application/json",Prefer:"return=minimal",...(opt.headers||{})}});if(!r.ok)throw new Error(r.status);return r.status===204||opt.method==="POST"?null:r.json()};
+const GNAMES={drop:"Word Drop",stack:"Sentence Shelf",bowl:"Word Bowling",cat:"Grammar Catapult",scale:"Balance Scale",pin:"Pinball Quiz"};
+const clWho=()=>{try{return JSON.parse(localStorage.getItem("cl_who")||"{}")}catch(e){return{}}};
+const whoForm=()=>{const w=clWho();return`<label class="xf">Your first name or nickname<input id="xname" maxlength="16" value="${esc(w.n||"")}" placeholder="e.g. Ada"></label><label class="xf">Class<select id="xcls">${CLASSES.map(c=>`<option ${w.c===c?"selected":""}>${c}</option>`).join("")}</select></label>`};
+const whoGet=o=>{const n=o.querySelector("#xname").value.trim(),c=o.querySelector("#xcls").value;if(!n)return null;try{localStorage.setItem("cl_who",JSON.stringify({n,c}))}catch(e){}return{n,c}};
+async function lbShow(game,cls){const w=clWho();game=game||"drop";cls=cls||w.c||"11E";const o=modal(`<h3>🏆 Class leaderboard</h3><div class="xmb"><select id="lbg">${Object.entries(GNAMES).map(([k,v])=>`<option value="${k}" ${k===game?"selected":""}>${v}</option>`).join("")}</select><select id="lbc">${CLASSES.map(c=>`<option ${c===cls?"selected":""}>${c}</option>`).join("")}</select></div><p class="small">Top scores from the last 7 days.</p><ol class="lb" id="lbl"><li>Loading…</li></ol>`);
+ const load=async()=>{const g=o.querySelector("#lbg").value,c=o.querySelector("#lbc").value,since=new Date(Date.now()-7*864e5).toISOString(),l=o.querySelector("#lbl");l.innerHTML="<li>Loading…</li>";
+  try{const rows=await cloudReq(`scores?select=name,score,created_at&game=eq.${g}&class=eq.${encodeURIComponent(c)}&created_at=gte.${since}&order=score.desc&limit=10`);l.innerHTML=rows.length?rows.map((r,i)=>`<li><span>${["🥇","🥈","🥉"][i]||i+1+"."}</span><b>${esc(r.name)}</b><em>${r.score}</em></li>`).join(""):"<li>No scores yet this week. Be the first!</li>"}catch(e){l.innerHTML="<li>Couldn't load the leaderboard. Check your internet.</li>"}};
+ o.querySelector("#lbg").onchange=load;o.querySelector("#lbc").onchange=load;load()}
+function scoreSave(game,score){const o=modal(`<h3>🏆 Save your score</h3><p>${GNAMES[game]||game}: <b>${score}</b> points</p>${whoForm()}<p class="small">Only your name, class and score are saved. Use a nickname if you prefer.</p><div class="xmb"><button class="btn" id="xsv">Save</button></div><p id="xsvm" class="small"></p>`);
+ o.querySelector("#xsv").onclick=async()=>{const w=whoGet(o);if(!w){o.querySelector("#xsvm").textContent="Please type your name.";return}o.querySelector("#xsv").disabled=true;
+  try{await cloudReq("scores",{method:"POST",body:JSON.stringify({game,score,name:w.n,class:w.c})});o.remove();SFX.play("win");lbShow(game,w.c)}catch(e){o.querySelector("#xsvm").textContent="Couldn't save. Check your internet and try again.";o.querySelector("#xsv").disabled=false}}}
+function answerSend(chat,task,text){if(!text||!text.trim()){modal(`<h3>Nothing to send yet</h3><p>Write your message first, then send it.</p>`);return}
+ const o=modal(`<h3>📨 Send to Mr Rasoul</h3><p class="small">${esc(task)}</p><blockquote class="xq">${esc(text)}</blockquote>${whoForm()}<div class="xmb"><button class="btn" id="xsd">Send</button></div><p id="xsdm" class="small"></p>`);
+ o.querySelector("#xsd").onclick=async()=>{const w=whoGet(o);if(!w){o.querySelector("#xsdm").textContent="Please type your name.";return}o.querySelector("#xsd").disabled=true;
+  try{await cloudReq("answers",{method:"POST",body:JSON.stringify({chat,task,text:text.slice(0,2000),name:w.n,class:w.c})});o.querySelector(".xmbox").innerHTML=`<h3>Sent! ✓</h3><p>Mr Rasoul will read your message.</p>`;SFX.play("good")}catch(e){o.querySelector("#xsdm").textContent="Couldn't send. Check your internet and try again.";o.querySelector("#xsd").disabled=false}}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cl]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const[a,...r]=b.dataset.cl.split(":");
+ if(a==="lb")lbShow(r[0]);else if(a==="save")scoreSave(r[0],+r[1]);else if(a==="send"){const id=r[0],c=CHATS.find(x=>x.id===id);answerSend(c?c.t:id,c?c.task:"",(document.querySelector(`[data-chw="${id}:t"]`)||{}).value||"")}},true);
+
+/* ---------- Visitor statistics (GoatCounter, no personal data) ---------- */
+if(CLOUD.gc&&/github\.io$/.test(location.hostname)){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=`https://${CLOUD.gc}.goatcounter.com/count`;s.dataset.goatcounterSettings='{"no_onload":true}';
+ const cnt=()=>{try{window.goatcounter&&window.goatcounter.count({path:location.pathname+(location.hash?location.hash.replace("#","/"):""),title:document.title})}catch(e){}};s.onload=cnt;document.head.appendChild(s);addEventListener("hashchange",()=>setTimeout(cnt,50))}
 
 render();
 /* ===== Festive season: snow, lights, greeting ===== */
