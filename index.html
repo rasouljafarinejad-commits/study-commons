@@ -10651,7 +10651,7 @@ let raf=0;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0
 
 
 /* ===== Extras: install (PWA), sound, speaking mic, motion, sharing, leaderboards, visitor stats ===== */
-const CLOUD={sbUrl:"",sbKey:"",gc:""};
+const CLOUD={sbUrl:"https://kzzljsisplrkbprpemvi.supabase.co",sbKey:"sb_publishable_t9l2QP3y-DS_N6b1cUHcmw_B28s5cRg",gc:"studycommons-istek"};
 const SITE="https://rasouljafarinejad-commits.github.io/study-commons/";
 const ONGH=/github\.io$/.test(location.hostname)||location.hostname==="localhost";
 const XRM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10747,7 +10747,7 @@ async function shareOpen(){const url=SITE+(location.hash||""),title=document.tit
 
 /* ---------- Class leaderboards + send answers (needs the free online database) ---------- */
 const CLASSES=["11E","11F","12E","12F","Other"];
-const cloudReq=async(path,opt={})=>{const r=await fetch(CLOUD.sbUrl.replace(/\/$/,"")+"/rest/v1/"+path,{...opt,headers:{apikey:CLOUD.sbKey,Authorization:"Bearer "+CLOUD.sbKey,"Content-Type":"application/json",Prefer:"return=minimal",...(opt.headers||{})}});if(!r.ok)throw new Error(r.status);return r.status===204||opt.method==="POST"?null:r.json()};
+const cloudReq=async(path,opt={})=>{const r=await fetch(CLOUD.sbUrl.replace(/\/$/,"")+"/rest/v1/"+path,{...opt,headers:{apikey:CLOUD.sbKey,...(CLOUD.sbKey.startsWith("eyJ")?{Authorization:"Bearer "+CLOUD.sbKey}:{}),"Content-Type":"application/json",Prefer:"return=minimal",...(opt.headers||{})}});if(!r.ok)throw new Error(r.status);return r.status===204||opt.method==="POST"?null:r.json()};
 const GNAMES={drop:"Word Drop",stack:"Sentence Shelf",bowl:"Word Bowling",cat:"Grammar Catapult",scale:"Balance Scale",pin:"Pinball Quiz"};
 const clWho=()=>{try{return JSON.parse(localStorage.getItem("cl_who")||"{}")}catch(e){return{}}};
 const whoForm=()=>{const w=clWho();return`<label class="xf">Your first name or nickname<input id="xname" maxlength="16" value="${esc(w.n||"")}" placeholder="e.g. Ada"></label><label class="xf">Class<select id="xcls">${CLASSES.map(c=>`<option ${w.c===c?"selected":""}>${c}</option>`).join("")}</select></label>`};
