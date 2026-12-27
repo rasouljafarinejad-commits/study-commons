@@ -8671,7 +8671,7 @@ let XK={},TKX=null;
 const keysLoad=async()=>{const db=await window.claude?.use?.("db");if(!db)throw new Error("no db");const g=async id=>{const d=await db.doc("roster/"+id).get();if(!d.exists)throw new Error("missing "+id);return d.data()};const[h,c,m]=await Promise.all([g("key-ht"),g("key-cb"),g("key-more")]);return{h,c,m}};
 const unlock=async()=>{const k=await keysLoad();CKEY=k.h.c;TKEY=k.h.t;KQ=k.h.q;KF=k.h.f;KG=k.h.g;KFB=k.h.fb;TKX=k.c.tk;XK=k.m;TEA=true};
 const teaUI=()=>{const b=$("#teabtn");if(b)b.textContent=TEA?"Teacher mode on · Lock":"Teacher";};
-const openTea=()=>{if(TEA){TEA=false;CKEY={};TKEY=[];KQ=[];KF=[];KG=[];KFB=[];XK={};TKX=null;TK=null;try{localStorage.removeItem(K+"-t")}catch(e){}teaUI();rerender();return}$("#teadlg").hidden=false;$("#teamsg").textContent=""};
+const openTea=()=>{if(TEA){TEA=false;window.TLOGOUT&&window.TLOGOUT();CKEY={};TKEY=[];KQ=[];KF=[];KG=[];KFB=[];XK={};TKX=null;TK=null;try{localStorage.removeItem(K+"-t")}catch(e){}teaUI();rerender();return}$("#teadlg").hidden=false;$("#teamsg").textContent=""};
 let route="";
 
 /* ===== Language Lab: Writing ===== */
@@ -9081,7 +9081,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ck){S.c[t.d
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
 if(t.id==="teabtn"){openTea();return}
 if(t.id==="teacancel"){$("#teadlg").hidden=true;return}
-if(t.id==="teago"){$("#teamsg").textContent="Checking…";unlock().then(()=>{$("#teadlg").hidden=true;if($("#tearem").checked){try{localStorage.setItem(K+"-t","1")}catch(e){}}teaUI();rerender()}).catch(()=>{$("#teamsg").textContent="Teacher mode opens only for the app’s owner, signed in to Claude."});return}
+if(t.id==="teago"){$("#teamsg").textContent="Checking…";(window.TLOGIN?window.TLOGIN():Promise.resolve()).then(()=>unlock()).then(()=>{$("#teadlg").hidden=true;if($("#tearem").checked){try{localStorage.setItem(K+"-t","1")}catch(e){}}teaUI();rerender()}).catch(()=>{$("#teamsg").textContent=window.TLOGIN?"That email and password didn't work. Please try again.":"Teacher mode opens only for the app’s owner, signed in to Claude."});return}
 if(t.id==="tablit"){const k=S.lastBook||"ht";location.hash=S["lastBk"+k]||k+"-guides"}
 else if(t.id==="tabeb")location.hash="eb-paper1";
 else if(t.id==="tabee")location.hash="ee";
@@ -10657,6 +10657,27 @@ const SITE="https://rasouljafarinejad-commits.github.io/study-commons/";
 const ONGH=/github\.io$/.test(location.hostname)||location.hostname==="localhost";
 const XRM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 window.CLOUDON=!!(CLOUD.sbUrl&&CLOUD.sbKey);
+
+/* ===== Teacher mode on the GitHub website: private sign-in to the Supabase database ===== */
+const TGH=/github\.io$/.test(location.hostname)&&window.CLOUDON;
+if(TGH&&!window.claude){
+ const TS="sc-tsess",A=CLOUD.sbUrl+"/auth/v1/token?grant_type=";
+ const load=()=>{try{return JSON.parse(localStorage.getItem(TS)||sessionStorage.getItem(TS)||"null")}catch(e){return null}};
+ let ses=load();
+ const keep=(s,rem)=>{ses=s;try{localStorage.removeItem(TS);sessionStorage.removeItem(TS);if(s)(rem?localStorage:sessionStorage).setItem(TS,JSON.stringify(s))}catch(e){}};
+ const auth=async(kind,body)=>{const r=await fetch(A+kind,{method:"POST",headers:{apikey:CLOUD.sbKey,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("auth");const j=await r.json();return{at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000}};
+ const token=async()=>{if(!ses)throw new Error("signed out");if(Date.now()>ses.exp){const rem=!!localStorage.getItem(TS);keep(await auth("refresh_token",{refresh_token:ses.rt}),rem)}return ses.at};
+ const rq=async(path,opt={})=>{const t=await token();const r=await fetch(CLOUD.sbUrl+"/rest/v1/"+path,{...opt,headers:{apikey:CLOUD.sbKey,Authorization:"Bearer "+t,"Content-Type":"application/json",...(opt.headers||{})}});if(!r.ok)throw new Error("db "+r.status);return opt.method?null:r.json()};
+ const DB={doc:p=>{const id=String(p).replace(/^roster\//,"");return{
+  get:async()=>{const rows=await rq(`teacher_docs?select=data&id=eq.${encodeURIComponent(id)}`);return{exists:rows.length>0,data:()=>rows[0]&&rows[0].data}},
+  set:async d=>{await rq("teacher_docs?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id,data:d,updated_at:new Date().toISOString()})})}}}};
+ window.claude={__sb:true,use:async n=>n==="db"&&ses?DB:null};
+ window.TLOGIN=async()=>{if(ses)return;const em=(document.getElementById("teaem")||{}).value||"",pw=(document.getElementById("teapw")||{}).value||"";if(!em||!pw)throw new Error("need");keep(await auth("password",{email:em.trim(),password:pw}),document.getElementById("tearem").checked);document.getElementById("teapw").value=""};
+ window.TLOGOUT=()=>{keep(null)};
+ const dlg=()=>{const b=document.querySelector("#teadlg .teabox");if(!b||b.dataset.gh)return;b.dataset.gh=1;const p=b.querySelector("p.small");if(p)p.textContent="On the website, Teacher mode uses your private teacher login. The answer keys stay in your private database and open only after you sign in.";
+  p.insertAdjacentHTML("afterend",`<div id="tealog"><label class="xf">Email<input id="teaem" type="email" autocomplete="username"></label><label class="xf">Password<input id="teapw" type="password" autocomplete="current-password"></label></div>`)};
+ dlg();new MutationObserver(dlg).observe(document.body,{childList:true,subtree:false});
+}
 
 /* ---------- Sound effects ---------- */
 const SFX=(()=>{let ctx=null,muted=false;try{muted=localStorage.getItem("sfx")==="off"}catch(e){}
