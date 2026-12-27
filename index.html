@@ -552,6 +552,60 @@ html[data-route="ll-dg"] body{background:#efe6d6 radial-gradient(circle at 20% 1
 .wdmsg.good{background:#2b8a3e}.wdmsg.bad{background:#e03131}.wdmsg.win{font-size:20px;padding:12px 22px}
 .wdbtns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 @media (max-width:600px){.wdbox{height:400px}.wdb{font-size:15px;padding:8px 12px}.wdprompt{font-size:17px}}
+.pxs{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;box-sizing:border-box}
+.pxbox{transition:transform .15s}
+.pxw{font-size:16px;padding:9px 12px}
+.wdb.hint{background:#fff3bf;border-color:#f08c00;box-shadow:0 3px 0 #f08c00}
+.pxshelf{background:linear-gradient(#a0522d,#7a3e1d);border-radius:4px;box-shadow:0 4px 0 #4a2410}
+.pxgap{display:inline-block;min-width:60px;border-bottom:3px solid #c2255c;color:transparent}
+.wdprompt small{font-size:14px;color:#6b6480}
+.px-bowl{background:repeating-linear-gradient(90deg,#f6d9a8 0 38px,#efcb91 38px 40px)!important}
+.pxball{border-radius:50%;background:radial-gradient(circle at 35% 30%,#7aa7ff,#1d3ea8 60%,#0b1f5c);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.pxball.sm{background:radial-gradient(circle at 35% 30%,#fff,#c7ccd6 55%,#7d8597)}
+.pxpin{border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#f1f1f1 60%,#d8d8d8);border:3px solid #c92a2a;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.pxpin span{font:700 14px/1.05 "Segoe UI",system-ui,sans-serif;color:#1d1d2b;text-align:center;padding:2px}
+.pxpin.good{background:#d3f9d8;border-color:#2b8a3e}.pxpin.bad{background:#ffe3e3;border-color:#e03131}
+.px-cat{background:linear-gradient(#bfe3ff,#eaf6ff 60%,#d9f2c4 60%,#b5e08f)!important}
+.pxrock{border-radius:50%;background:radial-gradient(circle at 35% 30%,#bbb,#666 60%,#333)}
+.pxpost{width:16px;height:150px;background:linear-gradient(90deg,#8b5a2b,#6b3f17);border-radius:6px 6px 0 0}
+.pxpost::before{content:"";position:absolute;top:-6px;left:-12px;width:40px;height:16px;border:6px solid #6b3f17;border-bottom:0;border-radius:20px 20px 0 0;box-sizing:border-box}
+svg.pxband{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}svg.pxband line{stroke:#5c3a1a;stroke-width:5;stroke-linecap:round}
+.pxcrate{background:#c8873a;border:3px solid #7a4a1a;border-radius:4px;background-image:linear-gradient(45deg,transparent 45%,#7a4a1a 45% 55%,transparent 55%)}
+.pxt{font-size:16px;padding:8px 12px;border-color:#5b3fc4;box-shadow:0 3px 0 #5b3fc4}
+.px-scale{background:linear-gradient(#f3f0ff,#fff8ec)!important}
+.pxbeam{}.pxbeam::before{content:"";position:absolute;left:0;right:0;top:20px;height:14px;background:linear-gradient(#ffd23f,#e0a800);border:2px solid #7a5b00;border-radius:7px;box-sizing:border-box}
+.pxbeam i{position:absolute;top:-4px;width:12px;height:32px;background:#e0a800;border:2px solid #7a5b00;border-radius:4px;box-sizing:border-box}.pxbeam i:first-child{left:0}.pxbeam i:last-child{right:0}
+.pxpivot{width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:90px solid #5b3fc4;margin-top:8px}
+.pxlabels{left:0;right:0;width:100%;top:auto;bottom:12px;display:flex;justify-content:space-between;padding:0 16px;font:700 16px/1 "Segoe UI",system-ui,sans-serif;color:#5b3fc4}
+.pxlabels span{background:#fff;border:2px solid #d0c7f5;border-radius:999px;padding:6px 12px}
+.px-pin{background:linear-gradient(#1b1b3a,#2c2c5e)!important}
+.pxpeg{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd23f 60%,#c99700);box-shadow:0 0 8px rgba(255,210,63,.6)}
+.pxbinw{background:#ffd23f;border-radius:4px}
+.pxbin{top:auto;bottom:0;height:80px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#fff;font:700 16px/1.1 "Segoe UI",system-ui,sans-serif;text-align:center;background:linear-gradient(transparent,rgba(255,255,255,.08))}
+.pxbin.good{background:linear-gradient(transparent,rgba(64,192,87,.55))}.pxbin.bad{background:linear-gradient(transparent,rgba(250,82,82,.55))}
+.pxtilt{touch-action:none;user-select:none;-webkit-user-select:none}
+@media (max-width:600px){.pxw{font-size:14px;padding:7px 9px}.pxpin span{font-size:12px}.pxbin{font-size:13px}}
+.pxmode{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,255,.93);text-align:center;padding:16px;color:#1d1d2b}
+.pxmode>b{font-size:22px}.pxmb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.pxmb .btn{font-size:18px;padding:12px 22px}
+.pxnames{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.pxnames label{display:flex;flex-direction:column;font-size:13px;color:#5c5470;gap:3px;text-align:left}.pxnames input{border:2px solid #d0c7f5;border-radius:10px;padding:7px 10px;font:inherit;width:140px}
+.pxmode p{margin:0;color:#5c5470}.pxwin h4{margin:0 0 4px;font-size:26px;color:#5b3fc4}.pxwin p{font-size:17px}
+.wdstat span.on{border-color:#ffd23f;background:#fff9db;box-shadow:0 0 0 3px #ffd23f}
+.wdmsg.turn{background:#5b3fc4;font-size:18px;padding:10px 20px}
+.xmsnow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:45}
+.xmbtn{position:fixed;left:14px;bottom:78px;z-index:60;border:0;border-radius:999px;padding:8px 13px;font:600 13px/1 system-ui,sans-serif;background:#fff;color:#1d4ed8;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+.xmbtn[aria-pressed="false"]{color:#888}
+html.xmas header.top{position:relative}
+.xmlights{position:absolute;left:0;right:0;top:0;height:26px;display:flex;justify-content:space-around;pointer-events:none;overflow:hidden;z-index:3}
+.xmlights::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:24px;border-bottom:2px solid rgba(30,40,30,.75);border-radius:0 0 50% 50%/0 0 100% 100%;}
+.xmlights i{position:relative;top:7px;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:xmblink 1.6s var(--d) infinite alternate}
+.xmlights i:nth-child(even){top:11px}
+html:not(.xmas) .xmlights{display:none}
+@keyframes xmblink{0%{opacity:1;filter:brightness(1.2)}100%{opacity:.35;filter:brightness(.7);box-shadow:none}}
+.xmgreet{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:70;background:linear-gradient(90deg,#b91c1c,#15803d);color:#fff;padding:12px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:16px/1.2 system-ui,sans-serif;white-space:nowrap;animation:xmin .5s ease-out;transition:opacity .7s,transform .7s}
+.xmgreet.out{opacity:0;transform:translate(-50%,-20px)}
+@keyframes xmin{from{opacity:0;transform:translate(-50%,-30px)}}
+@media (max-width:600px){.xmgreet{font-size:13px;white-space:normal;text-align:center;width:86vw}.xmbtn{bottom:72px}}
+@media (prefers-reduced-motion:reduce){.xmlights i{animation:none}}
 </style>
 <style>
 .wrnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
@@ -8276,7 +8330,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-sk]");if(!
 });
 
 V["ll-practice"]=()=>{const G=grS(),g=st.grg||"mill";
-const tabs=`<div class="cbgroups"><button class="cbgrp${g==="mill"?" on":""}" data-gr="game:mill">Grammar Millionaire<small>12 questions · 1 or 2 players</small></button><button class="cbgrp${g==="wmill"?" on":""}" data-gr="game:wmill">Word Millionaire<small>15 questions · vocabulary · 1 or 2 players</small></button><button class="cbgrp${g==="judge"?" on":""}" data-gr="game:judge">Speed Judge<small>Grammar · 60 seconds · right or wrong?</small></button><button class="cbgrp${g==="rush"?" on":""}" data-gr="game:rush">Word Rush<small>Vocabulary · 60 seconds</small></button><button class="cbgrp${g==="hang"?" on":""}" data-gr="game:hang">Hangman<small>Guess the word or idiom · 6 lives</small></button><button class="cbgrp${g==="cards"?" on":""}" data-gr="game:cards">Funny Cards<small>2 players · tap the stack</small></button><button class="cbgrp${g==="madlib"?" on":""}" data-gr="game:madlib">Silly Stories<small>Mad libs · 14 stories · parts of speech</small></button><button class="cbgrp${g==="xword"?" on":""}" data-gr="game:xword">Crossword<small>New puzzle every time · meanings as clues</small></button><button class="cbgrp${g==="wsearch"?" on":""}" data-gr="game:wsearch">Word Search<small>Find the hidden words · easy or hard</small></button><button class="cbgrp${g==="scram"?" on":""}" data-gr="game:scram">Unscramble<small>Rebuild the word from its letters</small></button><button class="cbgrp${g==="memo"?" on":""}" data-gr="game:memo">Memory Match<small>Pair each word with its meaning</small></button><button class="cbgrp${g==="angel"?" on":""}" data-gr="game:angel">Angel Numbers<small>Just for fun · name and birthday</small></button><button class="cbgrp${g==="bm"?" on":""}" data-gr="game:bm">Book or Movie Match<small>Just for fun · which story are you?</small></button><button class="cbgrp${g==="scr"?" on":""}" data-gr="game:scr">Scrabble<small>Vs computer or 2 players</small></button><button class="cbgrp${g==="drop"?" on":""}" data-gr="game:drop">Word Drop<small>Physics game · throw the right words into the jar</small></button><button class="cbgrp${g==="sink"?" on":""}" data-gr="game:sink">Sink the Ship<small>Battleship · answer to fire · collocations, phrasal verbs, idioms, structures</small></button></div>`;
+const tabs=`<div class="cbgroups"><button class="cbgrp${g==="mill"?" on":""}" data-gr="game:mill">Grammar Millionaire<small>12 questions · 1 or 2 players</small></button><button class="cbgrp${g==="wmill"?" on":""}" data-gr="game:wmill">Word Millionaire<small>15 questions · vocabulary · 1 or 2 players</small></button><button class="cbgrp${g==="judge"?" on":""}" data-gr="game:judge">Speed Judge<small>Grammar · 60 seconds · right or wrong?</small></button><button class="cbgrp${g==="rush"?" on":""}" data-gr="game:rush">Word Rush<small>Vocabulary · 60 seconds</small></button><button class="cbgrp${g==="hang"?" on":""}" data-gr="game:hang">Hangman<small>Guess the word or idiom · 6 lives</small></button><button class="cbgrp${g==="cards"?" on":""}" data-gr="game:cards">Funny Cards<small>2 players · tap the stack</small></button><button class="cbgrp${g==="madlib"?" on":""}" data-gr="game:madlib">Silly Stories<small>Mad libs · 14 stories · parts of speech</small></button><button class="cbgrp${g==="xword"?" on":""}" data-gr="game:xword">Crossword<small>New puzzle every time · meanings as clues</small></button><button class="cbgrp${g==="wsearch"?" on":""}" data-gr="game:wsearch">Word Search<small>Find the hidden words · easy or hard</small></button><button class="cbgrp${g==="scram"?" on":""}" data-gr="game:scram">Unscramble<small>Rebuild the word from its letters</small></button><button class="cbgrp${g==="memo"?" on":""}" data-gr="game:memo">Memory Match<small>Pair each word with its meaning</small></button><button class="cbgrp${g==="angel"?" on":""}" data-gr="game:angel">Angel Numbers<small>Just for fun · name and birthday</small></button><button class="cbgrp${g==="bm"?" on":""}" data-gr="game:bm">Book or Movie Match<small>Just for fun · which story are you?</small></button><button class="cbgrp${g==="scr"?" on":""}" data-gr="game:scr">Scrabble<small>Vs computer or 2 players</small></button><button class="cbgrp${g==="drop"?" on":""}" data-gr="game:drop">Word Drop<small>Physics game · throw the right words into the jar</small></button><button class="cbgrp${g==="stack"?" on":""}" data-gr="game:stack">Sentence Shelf<small>Physics · put the words in order</small></button><button class="cbgrp${g==="bowl"?" on":""}" data-gr="game:bowl">Word Bowling<small>Physics · knock down the right answer</small></button><button class="cbgrp${g==="cat"?" on":""}" data-gr="game:cat">Grammar Catapult<small>Physics · fire at the correct verb</small></button><button class="cbgrp${g==="scale"?" on":""}" data-gr="game:scale">Balance Scale<small>Physics · sort words onto the scale</small></button><button class="cbgrp${g==="pin"?" on":""}" data-gr="game:pin">Pinball Quiz<small>Physics · tilt the ball into the answer</small></button><button class="cbgrp${g==="sink"?" on":""}" data-gr="game:sink">Sink the Ship<small>Battleship · answer to fire · collocations, phrasal verbs, idioms, structures</small></button></div>`;
 let body="";
 if(g==="mill"||g==="wmill"){body=milView(g==="mill"?"gram":"word")}
 else{const J=st.grjd;if(!J||J.over&&!J.shown)body=`<div class="panel soft grgame"><h3 style="margin-top:0">Speed Judge</h3><p>You are the judge! A sentence appears. Is it grammatically <b>correct</b> or <b>wrong</b>? Answer as many as you can in 60 seconds. Every 5 in a row gives a streak bonus.</p><p class="small">Best score: <b>${G.best.judge||0}</b></p>${J&&J.over?`<p><b>Time’s up! You scored ${J.score}.</b></p>`:""}<button class="btn" data-gr="jstart">${J&&J.over?"Play again":"Start"}</button></div>`;
@@ -10326,6 +10380,7 @@ setTimeout(check,300);
 })();
 
 
+
 /* ===== Word Drop (Matter.js physics game) ===== */
 const WDSETS=[
 {p:"Drop the <b>ADJECTIVES</b> into the jar",y:["enormous","fragile","curious","ancient","reliable","gloomy","vivid","generous"],n:["quickly","wonder","achieve","honesty","beneath","although"]},
@@ -10341,26 +10396,31 @@ const WDSETS=[
 {p:"Drop the phrasal verbs with <b>UP</b>",y:["give up","look up","set up","turn up","bring up","show up"],n:["give in","look after","set off","turn down","bring about","show off"]},
 {p:"Drop the linkers that show <b>CONTRAST</b>",y:["however","although","whereas","despite","nevertheless","on the other hand"],n:["moreover","therefore","because","furthermore","as a result","in addition"]}
 ];
+/* shared 1/2-player picker */
+const PXM={mode:1,names:["Player 1","Player 2"],sc:[0,0],turn:0,played:0,total:10};
+const pxPick=(fin,tot=PXM.total)=>`<div class="pxmode" id="pxmode">${fin||""}<b>${fin?"Play again?":"How many players?"}</b><div class="pxmb"><button type="button" class="btn" data-pm="1">1 player</button><button type="button" class="btn" data-pm="2">2 players</button></div><div class="pxnames"><label>Player 1 <input id="pxn1" maxlength="14" value="${esc(PXM.names[0])}"></label><label>Player 2 <input id="pxn2" maxlength="14" value="${esc(PXM.names[1])}"></label></div><p class="small">2 players take turns. ${tot/2} rounds each. Highest score wins!</p></div>`;
 const WD={r:null,score:0,round:0,best:0,ord:null};
 const wdShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 XG.drop=()=>{try{WD.best=+localStorage.getItem("wd_best")||WD.best}catch(e){}
- return`<div class="panel soft grgame wdgame"><div class="wdtop"><div><h3 style="margin:0">Word Drop</h3><p class="small" style="margin:2px 0 0">Real physics! Grab the word blocks and throw them into the jar. Only the right ones stay in.</p></div><div class="wdstat"><span>Round <b id="wdround">1</b></span><span>Score <b id="wdscore">0</b></span><span>Best <b>${WD.best}</b></span></div></div>
- <p class="wdprompt" id="wdprompt">Loading…</p>
- <div class="wdbox" id="wdbox"><div class="wdjar" id="wdjar"><span>JAR</span></div><div class="wdmsg" id="wdmsg" hidden></div></div>
+ return`<div class="panel soft grgame wdgame"><div class="wdtop"><div><h3 style="margin:0">Word Drop</h3><p class="small" style="margin:2px 0 0">Real physics! Grab the word blocks and throw them into the jar. Only the right ones stay in.</p></div><div class="wdstat" id="wdstat"></div></div>
+ <p class="wdprompt" id="wdprompt">Choose 1 or 2 players to start</p>
+ <div class="wdbox" id="wdbox"><div class="wdjar" id="wdjar"><span>JAR</span></div><div class="wdmsg" id="wdmsg" hidden></div>${pxPick("",6)}</div>
  <div class="wdbtns"><button class="btn ghost" id="wdshake" type="button">Shake it!</button><button class="btn ghost" id="wdskip" type="button">New words</button><button class="btn" id="wdnext" type="button" hidden>Next round →</button></div></div>`};
 (()=>{let M=null,loading=null,G=null,host=null;
 const load=()=>loading||(loading=new Promise(r=>{if(window.Matter)return r(window.Matter);const s=document.createElement("script");s.src="matter.min.js";s.onload=()=>r(window.Matter||null);s.onerror=()=>r(null);document.head.appendChild(s)}));
 const $=id=>document.getElementById(id);
 function stop(){if(!G)return;M.Runner.stop(G.run);M.Engine.clear(G.eng);M.Events.off(G.eng);G.mouse&&M.Mouse.clearSourceEvents(G.mouse);cancelAnimationFrame(G.raf);clearInterval(G.chk);G=null}
+const wstats=()=>{const e=$("wdstat");if(!e)return;e.innerHTML=PXM.mode===2?PXM.names.map((n,i)=>`<span class="${PXM.turn===i?"on":""}">${esc(n)} <b>${PXM.sc[i]}</b></span>`).join("")+`<span>Round <b>${Math.min(PXM.played+1,6)}/6</b></span>`:`<span>Round <b>${WD.round||1}</b></span><span>Score <b>${WD.score}</b></span><span>Best <b>${WD.best}</b></span>`};
+const add=n=>{if(PXM.mode===2)PXM.sc[PXM.turn]=Math.max(0,PXM.sc[PXM.turn]+n);else WD.score=Math.max(0,WD.score+n);wstats()};
 function msg(t,cls){const m=$("wdmsg");if(!m)return;m.className="wdmsg "+(cls||"");m.innerHTML=t;m.hidden=false;clearTimeout(msg.h);msg.h=setTimeout(()=>{m.hidden=true},1400)}
 function round(){const box=host;if(!box)return;stop();
  [...box.querySelectorAll(".wdb,.wdc")].forEach(e=>e.remove());$("wdnext").hidden=true;$("wdskip").hidden=false;
  if(!WD.ord||!WD.ord.length)WD.ord=wdShuf(WDSETS.map((_,i)=>i));
- const S=WDSETS[WD.ord.shift()];WD.round++;$("wdround").textContent=WD.round;$("wdprompt").innerHTML=S.p;
+ const S=WDSETS[WD.ord.shift()];WD.round++;wstats();if(PXM.mode===2)setTimeout(()=>msg(`${esc(PXM.names[PXM.turn])}’s turn!`,"turn"),50);$("wdprompt").innerHTML=S.p;
  const ys=wdShuf(S.y).slice(0,4),ns=wdShuf(S.n).slice(0,4),words=wdShuf([...ys.map(w=>[w,1]),...ns.map(w=>[w,0])]);
  const W=box.clientWidth,H=box.clientHeight,{Engine,Runner,Bodies,Body,Composite,Mouse,MouseConstraint,Events}=M;
  const eng=Engine.create({gravity:{y:1}}),run=Runner.create();
- const jw=Math.min(230,Math.max(150,W*.38)),jx=W-jw-14,jh=Math.min(170,H*.42),wall=14;
+ const jw=Math.min(230,W*.36),jx=W-jw-14,jh=Math.min(170,H*.42),wall=14;
  const jar=$("wdjar");Object.assign(jar.style,{left:jx+"px",width:jw+"px",height:jh+"px"});
  const st={isStatic:true,friction:.6,render:{visible:false}};
  Composite.add(eng.world,[Bodies.rectangle(W/2,H+30,W*2,60,st),Bodies.rectangle(-30,H/2,60,H*3,st),Bodies.rectangle(W+30,H/2,60,H*3,st),
@@ -10377,14 +10437,13 @@ function round(){const box=host;if(!box)return;stop();
  const chk=setInterval(()=>{if(!G)return;let left=0;
   items.forEach(it=>{if(it.ok&&it.state!==1)left++;const b=it.b;
    if(inJar(b)&&b.speed<1.2&&mc.body!==b){
-    if(it.ok&&it.state!==1){it.state=1;it.el.classList.add("good");WD.score+=10;$("wdscore").textContent=WD.score;msg("✓ "+it.w,"good");left--;burst(b.position.x,b.position.y,"#2f9e44")}
-    else if(!it.ok&&!it.wt){it.wt=1;it.el.classList.add("bad");WD.score=Math.max(0,WD.score-5);$("wdscore").textContent=WD.score;msg("✗ "+it.w+" doesn't belong","bad");
+    if(it.ok&&it.state!==1){it.state=1;it.el.classList.add("good");add(10);msg("✓ "+it.w,"good");left--;burst(b.position.x,b.position.y,"#2f9e44")}
+    else if(!it.ok&&!it.wt){it.wt=1;it.el.classList.add("bad");add(-5);msg("✗ "+it.w+" doesn't belong","bad");
      Body.setVelocity(b,{x:-(8+Math.random()*4),y:-16});Body.setAngularVelocity(b,(Math.random()-.5)*.5);setTimeout(()=>{it.wt=0;it.el.classList.remove("bad")},1200)}}
-   if(it.state===1&&!inJar(b)&&mc.body!==b&&b.position.y<H-jh-20){it.state=0;it.el.classList.remove("good");WD.score=Math.max(0,WD.score-10);$("wdscore").textContent=WD.score;left++}
    if(b.position.y>H+200){Body.setPosition(b,{x:60+Math.random()*(jx-120),y:-60});Body.setVelocity(b,{x:0,y:0})}});
-  if(left===0&&!G.done){G.done=1;if(WD.score>WD.best){WD.best=WD.score;try{localStorage.setItem("wd_best",WD.best)}catch(e){}}
+  if(left===0&&!G.done){G.done=1;if(PXM.mode===1&&WD.score>WD.best){WD.best=WD.score;try{localStorage.setItem("wd_best",WD.best)}catch(e){}}
    msg("Round complete! 🎉","good win");for(let k=0;k<26;k++)setTimeout(()=>burst(jx+jw/2,H-jh,["#f25c54","#ffd23f","#2f9e44","#1d4ed8","#ae3ec9"][k%5],1),k*35);
-   $("wdnext").hidden=false;$("wdskip").hidden=true}},250);
+   $("wdnext").hidden=false;$("wdnext").textContent=PXM.mode===2?(PXM.played>=5?"See the winner →":"Next player →"):"Next round →";$("wdskip").hidden=true}},250);
  const draw=()=>{if(!G)return;items.forEach(it=>{const p=it.b.position;it.el.style.transform=`translate(${p.x-it.bw/2}px,${p.y-it.bh/2}px) rotate(${it.b.angle}rad)`});
   G.confetti=G.confetti.filter(c=>{const p=c.b.position;c.el.style.transform=`translate(${p.x-5}px,${p.y-5}px) rotate(${c.b.angle}rad)`;if(Date.now()-c.t>2600){Composite.remove(eng.world,c.b);c.el.remove();return false}return true});
   G.raf=requestAnimationFrame(draw)};
@@ -10396,12 +10455,180 @@ function shake(){if(!G)return;G.items.forEach(it=>{if(it.state===1)return;M.Body
 function check(){const b=$("wdbox");
  if(!b){if(G)stop();host=null;return}
  if(b===host)return;host=b;
- $("wdshake").onclick=shake;$("wdskip").onclick=()=>{WD.round--;round()};$("wdnext").onclick=round;
- load().then(m=>{M=m;if(!M){$("wdprompt").textContent="The physics engine couldn't load. Please refresh the page.";return}if(host===b){WD.round=0;WD.score=0;$("wdscore").textContent=0;round()}})}
+ $("wdshake").onclick=shake;$("wdskip").onclick=()=>{WD.round--;round()};$("wdnext").onclick=()=>{if(PXM.mode===2){PXM.played++;if(PXM.played>=6){wfinal(b);return}PXM.turn^=1}round()};
+ wstats();load().then(m=>{M=m;if(!M){$("wdprompt").textContent="The physics engine couldn't load. Please refresh the page.";return}if(host===b)wpick(b)})}
+function wpick(b){b.querySelectorAll("[data-pm]").forEach(bt=>bt.onclick=()=>{PXM.mode=+bt.dataset.pm;PXM.names=[($("pxn1").value||"Player 1").trim(),($("pxn2").value||"Player 2").trim()];PXM.sc=[0,0];PXM.turn=0;PXM.played=0;$("pxmode").remove();WD.round=0;WD.score=0;round()})}
+function wfinal(b){stop();[...b.querySelectorAll(".wdb,.wdc")].forEach(e=>e.remove());const [x,y]=PXM.sc,t=x===y?"It's a draw! 🤝":`🏆 ${esc(PXM.names[x>y?0:1])} wins!`;wstats();$("wdprompt").textContent="Game over!";$("wdnext").hidden=true;$("wdskip").hidden=false;
+ b.insertAdjacentHTML("beforeend",pxPick(`<div class="pxwin"><h4>${t}</h4><p>${esc(PXM.names[0])}: <b>${x}</b> · ${esc(PXM.names[1])}: <b>${y}</b></p></div>`,6));wpick(b)}
+let raf=0;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check()})}).observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* ===== Physics games (Matter.js): Sentence Shelf, Word Bowling, Grammar Catapult, Balance Scale, Pinball Quiz ===== */
+const PXD={
+stack:["I have never been to London.","She always drinks tea in the morning.","Where did you buy those shoes?","We are going to the cinema tonight.","My brother is taller than me.","What time does the film start?","He has lived here for years.","There is a black dog outside.","I usually walk to school.","They didn't go out yesterday.","If it rains, we'll stay home.","She is the funniest person here.","How long have you been waiting?","I'm looking forward to the holidays.","Have you ever eaten sushi?"],
+bowl:[["I was born ___ 2010.",["in","on","at"]],["See you ___ Monday!",["on","in","at"]],["She's good ___ drawing.",["at","in","on"]],["I'm afraid ___ spiders.",["of","from","about"]],["We arrived ___ the airport late.",["at","to","on"]],["He ___ football every Saturday.",["plays","play","playing"]],["I ___ my homework yet.",["haven't done","didn't do","don't do"]],["Look! It ___!",["is snowing","snows","snow"]],["She is ___ than her sister.",["taller","more tall","tallest"]],["There isn't ___ milk left.",["any","some","many"]],["How ___ apples do we need?",["many","much","lot"]],["I'm interested ___ music.",["in","on","at"]],["This is the ___ film ever!",["best","goodest","better"]],["If I ___ rich, I'd buy a boat.",["were","am","will be"]],["We ___ TV when the lights went out.",["were watching","watched","are watching"]]],
+cat:[["Yesterday I ___ to the park.",["went","goed","gone"]],["She has ___ three books this month.",["read","readed","reading"]],["We ___ pizza last night.",["ate","eated","eaten"]],["Have you ever ___ a horse?",["ridden","rode","rided"]],["He ___ his phone on the bus.",["left","leaved","leaft"]],["Oh no, I've ___ my keys!",["lost","losed","lose"]],["They ___ a song at the party.",["sang","singed","sung"]],["The cat ___ under the bed all day.",["slept","sleeped","slep"]],["Who ___ this cake? It's lovely!",["made","maked","make"]],["I ___ you a message an hour ago.",["sent","sended","send"]],["She has ___ to Spain twice.",["been","be","was"]],["My dad ___ me a new bike.",["bought","buyed","brought"]],["Ouch! I've ___ my finger.",["cut","cutted","cuted"]],["We ___ the bus by one minute!",["caught","catched","catch"]],["The glass ___ when it hit the floor.",["broke","breaked","broken"]]],
+scale:[["Formal","Informal",["Dear Sir","request","purchase","assist","regards","apologise"],["hi","ask","buy","help","cheers","sorry"]],["Countable","Uncountable",["chair","apple","bag","song","coin","egg"],["water","money","bread","music","advice","furniture"]],["Noun","Verb",["kitchen","river","teacher","holiday","pencil","happiness"],["jump","forget","cook","laugh","borrow","arrive"]],["British","American",["lift","flat","biscuit","pavement","rubbish","football"],["elevator","apartment","cookie","sidewalk","trash","soccer"]],["Positive","Negative",["kind","cheerful","brave","honest","friendly","calm"],["rude","lazy","mean","selfish","bossy","grumpy"]],["Past","Present",["went","saw","ate","was","took","made"],["go","see","eat","is","take","make"]]],
+pin:[["A person who fixes cars",["mechanic","chef","pilot"]],["You wear it on your head",["hat","glove","sock"]],["The opposite of “noisy”",["quiet","loud","busy"]],["A place where you borrow books",["library","bakery","stadium"]],["Very, very tired",["exhausted","excited","angry"]],["The meal you eat in the morning",["breakfast","dinner","snack"]],["Frozen water",["ice","steam","rain"]],["You use it to cut paper",["scissors","ruler","glue"]],["A baby cat",["kitten","puppy","calf"]],["The day after today",["tomorrow","yesterday","tonight"]],["What you do when you're happy",["smile","frown","sigh"]],["A big shop that sells food",["supermarket","pharmacy","florist"]],["The person who brings letters",["postman","waiter","dentist"]],["The opposite of “cheap”",["expensive","easy","empty"]],["A place where you see wild animals",["zoo","gym","bank"]]]
+};
+const PXT={stack:["Sentence Shelf","Drag the words up onto the shelf in the right order, then press Check. Wrong order? The shelf tips!"],bowl:["Word Bowling","Flick the bowling ball at the pin that fills the gap."],cat:["Grammar Catapult","Pull the stone back, aim and let go! Hit the correct verb form."],scale:["Balance Scale","Drop each word on the correct side of the scale. Get them all right to balance it."],pin:["Pinball Quiz","Drop the ball and tilt the board to steer it into the right answer."]};
+const pxShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pxView=k=>`<div class="panel soft grgame wdgame pxgame"><div class="wdtop"><div><h3 style="margin:0">${PXT[k][0]}</h3><p class="small" style="margin:2px 0 0">${PXT[k][1]}</p></div><div class="wdstat" id="pxstat"></div></div>
+<p class="wdprompt" id="pxq">Loading…</p><div class="wdbox pxbox px-${k}" id="pxbox" data-k="${k}"><div class="wdmsg" id="pxmsg" hidden></div>${pxPick()}</div><div class="wdbtns" id="pxbtns"></div></div>`;
+["stack","bowl","cat","scale","pin"].forEach(k=>XG[k]=()=>pxView(k));
+(()=>{let M=null,loading=null,P=null,host=null;
+const load=()=>loading||(loading=new Promise(r=>{if(window.Matter)return r(window.Matter);const s=document.createElement("script");s.src="matter.min.js";s.onload=()=>r(window.Matter||null);s.onerror=()=>r(null);document.head.appendChild(s)}));
+const $=id=>document.getElementById(id);
+const msg=(t,c)=>{const m=$("pxmsg");if(!m)return;m.className="wdmsg "+(c||"");m.innerHTML=t;m.hidden=false;clearTimeout(msg.h);msg.h=setTimeout(()=>m.hidden=true,1600)};
+const stats=()=>{const e=$("pxstat");if(!e)return;e.innerHTML=PXM.mode===2?PXM.names.map((n,i)=>`<span class="${PXM.turn===i?"on":""}">${esc(n)} <b>${PXM.sc[i]}</b></span>`).join("")+`<span>Round <b>${Math.min(PXM.played+1,PXM.total)}/${PXM.total}</b></span>`:`<span>Round <b>${P?P.round:1}</b></span><span>Score <b>${P?P.score:0}</b></span>`};
+const sc=n=>{if(PXM.mode===2)PXM.sc[PXM.turn]=Math.max(0,PXM.sc[PXM.turn]+n);else P.score=Math.max(0,P.score+n);stats()};
+function stop(){if(!P)return;try{M.Runner.stop(P.run);M.Events.off(P.eng);M.Engine.clear(P.eng);P.mouse&&M.Mouse.clearSourceEvents(P.mouse)}catch(e){}cancelAnimationFrame(P.raf);P.tm.forEach(clearTimeout);P.iv.forEach(clearInterval);P.box&&[...P.box.querySelectorAll(".pxs,.wdc,svg.pxband")].forEach(e=>e.remove());P=null}
+function world(box,k,opt={}){const W=box.clientWidth,H=box.clientHeight,eng=M.Engine.create({gravity:{x:0,y:opt.g??1}}),run=M.Runner.create();
+ const p={k,box,W,H,eng,run,spr:[],tm:[],iv:[],raf:0,score:P?P.score:0,round:P?P.round:0,conf:[]};
+ const mouse=M.Mouse.create(box);mouse.pixelRatio=1;const mc=M.MouseConstraint.create(eng,{mouse,constraint:{stiffness:.2,damping:.1,render:{visible:false}}});
+ if(opt.mask!=null)mc.collisionFilter.mask=opt.mask;M.Composite.add(eng.world,mc);p.mouse=mouse;p.mc=mc;
+ const st={isStatic:true,friction:.5};M.Composite.add(eng.world,[M.Bodies.rectangle(W/2,H+30,W*2,60,st),M.Bodies.rectangle(-30,H/2,60,H*3,st),M.Bodies.rectangle(W+30,H/2,60,H*3,st)]);
+ if(opt.roof)M.Composite.add(eng.world,M.Bodies.rectangle(W/2,-30,W*2,60,st));
+ const draw=()=>{p.spr.forEach(s=>{const b=s.b;s.el.style.transform=`translate(${b.position.x-s.w/2}px,${b.position.y-s.h/2}px) rotate(${b.angle}rad)`});
+  p.conf=p.conf.filter(c=>{const q=c.b.position;c.el.style.transform=`translate(${q.x-5}px,${q.y-5}px) rotate(${c.b.angle}rad)`;if(Date.now()-c.t>2500){M.Composite.remove(eng.world,c.b);c.el.remove();return false}return true});
+  p.onDraw&&p.onDraw();p.raf=requestAnimationFrame(draw)};
+ M.Runner.run(run,eng);p.raf=requestAnimationFrame(draw);return p}
+function sprite(p,b,cls,html,w,h){const el=document.createElement("div");el.className="pxs "+cls;el.innerHTML=html;el.style.width=w+"px";el.style.height=h+"px";p.box.appendChild(el);const s={b,el,w,h};p.spr.push(s);return s}
+function measure(p,cls,html){const el=document.createElement("div");el.className="pxs "+cls;el.style.visibility="hidden";el.innerHTML=html;p.box.appendChild(el);const r=[el.offsetWidth,el.offsetHeight];el.remove();return r}
+function unsprite(p,s){p.spr=p.spr.filter(x=>x!==s);s.el.remove();M.Composite.remove(p.eng.world,s.b)}
+function confetti(p,x,y,n=24){for(let k=0;k<n;k++){const el=document.createElement("i");el.className="wdc";el.style.background=["#f25c54","#ffd23f","#2f9e44","#1d4ed8","#ae3ec9"][k%5];p.box.appendChild(el);
+ const c=M.Bodies.circle(x,y,5,{frictionAir:.02,collisionFilter:{group:-1,mask:0}});M.Body.setVelocity(c,{x:(Math.random()-.5)*16,y:-8-Math.random()*10});M.Composite.add(p.eng.world,c);p.conf.push({el,b:c,t:Date.now()})}}
+const later=(f,ms)=>{const p=P;p.tm.push(setTimeout(()=>{if(P===p)f()},ms))};
+const btns=h=>{$("pxbtns").innerHTML=h};
+const pick=(k)=>{P.ord=P.ord&&P.ord.length?P.ord:pxShuf(PXD[k].map((_,i)=>i));return PXD[k][P.ord.shift()]};
+const nextRound=()=>{const k=P.k,s=P.score,r=P.round,o=P.ord;stop();
+ if(PXM.mode===2){PXM.played++;if(PXM.played>=PXM.total){final(k,o);return}PXM.turn^=1}
+ start(host,k,{score:s,round:r,ord:o})};
+const skipRound=()=>{if(PXM.mode!==2)P.round--;nextRound()};
+function final(k,o){const [a,b]=PXM.sc,w=a===b?"It's a draw! 🤝":`🏆 ${esc(PXM.names[a>b?0:1])} wins!`;stats();
+ host.insertAdjacentHTML("beforeend",pxPick(`<div class="pxwin"><h4>${w}</h4><p>${esc(PXM.names[0])}: <b>${a}</b> · ${esc(PXM.names[1])}: <b>${b}</b></p></div>`));$("pxq").textContent="Game over!";btns("");bindPick(host,k,o)}
+function bindPick(box,k,o){box.querySelectorAll("[data-pm]").forEach(bt=>bt.onclick=()=>{PXM.mode=+bt.dataset.pm;PXM.names=[($("pxn1").value||"Player 1").trim(),($("pxn2").value||"Player 2").trim()];PXM.sc=[0,0];PXM.turn=0;PXM.played=0;$("pxmode").remove();start(box,k,{score:0,round:0,ord:o})})}
+
+/* ---------- Sentence Shelf ---------- */
+function gStack(p){const sent=pick("stack"),words=sent.split(" "),W=p.W,H=p.H,shY=120;
+ $("pxq").innerHTML="Build the sentence on the shelf <small>(left to right)</small>";
+ const shelf=M.Bodies.rectangle(W/2,shY,W-24,14,{isStatic:true,friction:.9,collisionFilter:{category:4,mask:0xffff}});
+ M.Events.on(p.mc,"startdrag",e=>{e.body.collisionFilter.mask=0xffff&~4});M.Events.on(p.mc,"enddrag",e=>{const b=e.body;later(()=>{b.collisionFilter.mask=0xffff},120)});M.Composite.add(p.eng.world,shelf);
+ sprite(p,shelf,"pxshelf","",W-24,14);
+ const items=pxShuf(words).map((w,i)=>{const [bw,bh]=measure(p,"wdb pxw",w);const b=M.Bodies.rectangle(30+Math.random()*(W-60),shY+80+i*8,bw,bh,{chamfer:{radius:10},friction:.8,frictionStatic:1,restitution:.1,density:.002});
+  M.Body.setAngle(b,(Math.random()-.5)*.6);M.Composite.add(p.eng.world,b);return {w,s:sprite(p,b,"wdb pxw",w,bw,bh)}});
+ let tries=0,tilting=0;
+ const check=()=>{if(tilting)return;const on=items.filter(it=>it.s.b.position.y<shY&&it.s.b.position.x>12&&it.s.b.position.x<W-12);
+  if(on.length<items.length){msg(`Put all ${items.length} words on the shelf first (${on.length} so far)`);return}
+  const got=on.sort((a,b)=>a.s.b.position.x-b.s.b.position.x).map(it=>it.w).join(" ");
+  if(got===sent){items.forEach(it=>it.s.el.classList.add("good"));sc(tries?10:20);msg("Perfect sentence! 🎉","good win");confetti(p,W/2,shY);btns(`<button class="btn" id="pxnext">Next sentence →</button>`);$("pxnext").onclick=nextRound}
+  else{tries++;sc(-5);items.forEach(it=>it.s.el.classList.add("bad"));msg("Not quite! Whoops…","bad");tilting=1;let a=0;const dir=Math.random()<.5?-1:1;
+   const iv=setInterval(()=>{a+=.03;M.Body.setAngle(shelf,dir*Math.min(a,.5));if(a>1.4){clearInterval(iv);M.Body.setAngle(shelf,0);tilting=0;items.forEach(it=>it.s.el.classList.remove("bad"));
+     if(tries>=2){const f=items.find(it=>it.w===words[0]);f.s.el.classList.add("hint");msg(`Hint: start with “${words[0]}”`)}}},30);P.iv.push(iv)}};
+ btns(`<button class="btn" id="pxcheck">Check</button><button class="btn ghost" id="pxskip">New sentence</button>`);$("pxcheck").onclick=check;$("pxskip").onclick=skipRound}
+
+/* ---------- Word Bowling (top-down) ---------- */
+function gBowl(p){const [q,opts]=pick("bowl"),ans=opts[0],W=p.W,H=p.H,o=pxShuf(opts);
+ $("pxq").innerHTML=q.replace("___",'<span class="pxgap">_____</span>');
+ const ball=M.Bodies.circle(W/2,H-60,22,{frictionAir:.012,restitution:.6,density:.01,collisionFilter:{category:2,mask:0xffff}});M.Composite.add(p.eng.world,ball);
+ const bs=sprite(p,ball,"pxball","",44,44);
+ const pins=o.map((w,i)=>{const r=Math.max(36,Math.min(52,14+w.length*4.2));const x=W*(i+1)/(o.length+1),y=110;const b=M.Bodies.circle(x,y,r,{frictionAir:.08,restitution:.5,density:.002});M.Composite.add(p.eng.world,b);return{w,b,s:sprite(p,b,"pxpin",`<span>${w}</span>`,r*2,r*2)}});
+ let done=0;const reset=()=>{M.Body.setPosition(ball,{x:W/2,y:H-60});M.Body.setVelocity(ball,{x:0,y:0})};
+ M.Events.on(p.eng,"collisionStart",e=>{if(done)return;for(const pr of e.pairs){const other=pr.bodyA===ball?pr.bodyB:pr.bodyB===ball?pr.bodyA:null;const pin=other&&pins.find(x=>x.b===other);if(!pin)continue;done=1;
+  if(pin.w===ans){pin.s.el.classList.add("good");sc(10);msg("Strike! ✓ "+ans,"good win");confetti(p,pin.b.position.x,pin.b.position.y)}else{pin.s.el.classList.add("bad");pins.find(x=>x.w===ans).s.el.classList.add("good");msg(`✗ It's “${ans}”`,"bad")}
+  later(nextRound,1900);break}});
+ p.iv.push(setInterval(()=>{if(done||p.mc.body===ball)return;if(ball.position.y<-40||ball.position.y>H+40||ball.position.x<-40||ball.position.x>W+40)reset();else if(ball.speed<.15&&ball.position.y<H-120){reset();msg("Missed! Try again")}},500));
+ btns(`<button class="btn ghost" id="pxskip">Skip</button>`);$("pxskip").onclick=skipRound}
+
+/* ---------- Grammar Catapult ---------- */
+function gCat(p){const [q,opts]=pick("cat"),ans=opts[0],W=p.W,H=p.H,o=pxShuf(opts);
+ $("pxq").innerHTML=q.replace("___",'<span class="pxgap">_____</span>');
+ const ax=Math.max(70,W*.12),ay=H-150;let rock,elastic,done=0,flying=0;
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","pxband");p.box.appendChild(svg);
+ const post=document.createElement("div");post.className="pxs pxpost";post.style.transform=`translate(${ax-8}px,${ay}px)`;p.box.appendChild(post);
+ const load=()=>{rock=M.Bodies.circle(ax,ay,16,{density:.004,restitution:.2,collisionFilter:{category:2,mask:0xffff}});elastic=M.Constraint.create({pointA:{x:ax,y:ay},bodyB:rock,stiffness:.04,length:0,render:{visible:false}});M.Composite.add(p.eng.world,[rock,elastic]);rock._s=sprite(p,rock,"pxrock","",32,32);flying=0};
+ load();
+ const towers=o.map((w,i)=>{const x=W*(.52+i*.18),n=i===1?3:i===0?1:2,parts=[];for(let k=0;k<n;k++){const c=M.Bodies.rectangle(x,H-20-k*40,40,40,{friction:.8,density:.002});M.Composite.add(p.eng.world,c);parts.push(c);sprite(p,c,"pxcrate","",40,40)}
+  const [bw,bh]=measure(p,"wdb pxt",w);const t=M.Bodies.rectangle(x,H-40*n-bh/2-2,bw,bh,{chamfer:{radius:8},friction:.8,density:.0015});M.Composite.add(p.eng.world,t);return{w,b:t,s:sprite(p,t,"wdb pxt",w,bw,bh)}});
+ M.Events.on(p.eng,"afterUpdate",()=>{if(!flying&&p.mouse.button===-1&&(rock.position.x>ax+20||rock.position.y<ay-20)){flying=1;M.Composite.remove(p.eng.world,elastic);elastic=null;const r=rock;later(()=>{if(!done&&rock===r){unsprite(p,r._s);load();msg("Missed! Reloaded")}},3200)}});
+ M.Events.on(p.eng,"collisionStart",e=>{if(done)return;for(const pr of e.pairs){const other=pr.bodyA===rock?pr.bodyB:pr.bodyB===rock?pr.bodyA:null;const t=other&&towers.find(x=>x.b===other);if(!t)continue;done=1;
+  if(t.w===ans){t.s.el.classList.add("good");sc(10);msg("Direct hit! ✓ "+ans,"good win");confetti(p,t.b.position.x,t.b.position.y)}else{t.s.el.classList.add("bad");towers.find(x=>x.w===ans).s.el.classList.add("good");msg(`✗ It's “${ans}”`,"bad")}
+  later(nextRound,2200);break}});
+ p.onDraw=()=>{svg.innerHTML=elastic&&rock?`<line x1="${ax-10}" y1="${ay}" x2="${rock.position.x}" y2="${rock.position.y}"/><line x1="${ax+10}" y1="${ay}" x2="${rock.position.x}" y2="${rock.position.y}"/>`:""};
+ btns(`<button class="btn ghost" id="pxskip">Skip</button>`);$("pxskip").onclick=skipRound}
+
+/* ---------- Balance Scale ---------- */
+function gScale(p){const [A,B,pa,pb]=pick("scale"),W=p.W,H=p.H,px=W/2,py=H-110,bl=Math.min(W-40,620);
+ $("pxq").innerHTML=`<b>${A}</b> on the left · <b>${B}</b> on the right`;
+ const beam=M.Body.create({parts:[M.Bodies.rectangle(px,py,bl,14),M.Bodies.rectangle(px-bl/2+6,py-18,12,30),M.Bodies.rectangle(px+bl/2-6,py-18,12,30)],friction:.9,density:.004});
+ M.Composite.add(p.eng.world,[beam,M.Constraint.create({pointA:{x:px,y:py},bodyB:beam,pointB:{x:0,y:0},stiffness:1,length:0}),
+  M.Bodies.rectangle(px-bl/2+20,py+70,30,40,{isStatic:true}),M.Bodies.rectangle(px+bl/2-20,py+70,30,40,{isStatic:true})]);
+ const bsp=sprite(p,beam,"pxbeam",`<i></i><i></i>`,bl,50);bsp.el.style.setProperty("--bl",bl+"px");
+ const piv=document.createElement("div");piv.className="pxs pxpivot";piv.style.transform=`translate(${px-30}px,${py}px)`;p.box.appendChild(piv);
+ const lab=document.createElement("div");lab.className="pxs pxlabels";lab.innerHTML=`<span>← ${A}</span><span>${B} →</span>`;p.box.appendChild(lab);
+ const words=pxShuf([...pxShuf(pa).slice(0,4).map(w=>[w,-1]),...pxShuf(pb).slice(0,4).map(w=>[w,1])]);let cur=null,hook=null,placed=0;
+ const spawn=()=>{if(!words.length){if(placed===8){const bal=Math.abs(beam.angle)<.06;sc(bal?30:20);msg(bal?"Perfectly balanced! ⚖️🎉":"All correct! 🎉","good win");confetti(p,px,py-60);btns(`<button class="btn" id="pxnext">Next scale →</button>`);$("pxnext").onclick=nextRound}return}
+  const [w,side]=words.shift();const [bw,bh]=measure(p,"wdb pxw",w);const b=M.Bodies.rectangle(px,60,bw,bh,{chamfer:{radius:10},friction:.9,frictionStatic:1,density:.002,restitution:.05});
+  hook=M.Constraint.create({pointA:{x:px,y:60},bodyB:b,stiffness:.06,length:0,render:{visible:false}});M.Composite.add(p.eng.world,[b,hook]);cur={w,side,b,s:sprite(p,b,"wdb pxw",w,bw,bh),t:0}};
+ M.Events.on(p.mc,"startdrag",e=>{if(cur&&e.body===cur.b&&hook){M.Composite.remove(p.eng.world,hook);hook=null}});
+ const all=[];p.iv.push(setInterval(()=>{const c=cur;if(!c||hook||p.mc.body===c.b)return;const b=c.b;
+  if(b.position.y>py+40){M.Body.setPosition(b,{x:px,y:60});M.Body.setVelocity(b,{x:0,y:0});hook=M.Constraint.create({pointA:{x:px,y:60},bodyB:b,stiffness:.06,length:0});M.Composite.add(p.eng.world,hook);return}
+  if(b.speed<.4&&b.position.y<py&&b.position.y>py-120){c.t++;if(c.t<3)return;const side=b.position.x<px?-1:1;
+   if(side===c.side){c.s.el.classList.add("good");sc(5);placed++;all.push(c);cur=null;later(spawn,400)}
+   else{c.s.el.classList.add("bad");sc(-5);msg(`✗ “${c.w}” goes on the ${c.side<0?A:B} side`,"bad");M.Body.setVelocity(b,{x:-side*10,y:-14});later(()=>{c.s.el.classList.remove("bad");if(cur===c){M.Body.setPosition(b,{x:px,y:60});M.Body.setVelocity(b,{x:0,y:0});M.Body.setAngle(b,0);hook=M.Constraint.create({pointA:{x:px,y:60},bodyB:b,stiffness:.06,length:0});M.Composite.add(p.eng.world,hook);c.t=0}},1100)}}else c.t=0;
+  all.forEach(d=>{if(d.b.position.y>py+40&&!d.lost){d.lost=1;d.s.el.classList.remove("good");placed--;words.push([d.w,d.side]);unsprite(p,d.s);msg("A word fell off! It's back in the queue")}})},150));
+ spawn();btns(`<button class="btn ghost" id="pxskip">New words</button>`);$("pxskip").onclick=skipRound}
+
+/* ---------- Pinball Quiz (plinko + tilt) ---------- */
+function gPin(p){const [q,opts]=pick("pin"),ans=opts[0],W=p.W,H=p.H,o=pxShuf(opts),n=o.length;
+ $("pxq").innerHTML=q;
+ const pegs=[];for(let r=0;r<6;r++){const cols=Math.floor(W/62)-(r%2);for(let c=0;c<cols;c++){const x=(W-(cols-1)*62)/2+c*62,y=110+r*46;const b=M.Bodies.circle(x,y,6,{isStatic:true,restitution:.8});pegs.push(b);sprite(p,b,"pxpeg","",12,12)}}
+ M.Composite.add(p.eng.world,pegs);
+ const binH=80;for(let i=1;i<n;i++){const w=M.Bodies.rectangle(W*i/n,H-binH/2,8,binH,{isStatic:true});M.Composite.add(p.eng.world,w);sprite(p,w,"pxbinw","",8,binH)}
+ o.forEach((w,i)=>{const l=document.createElement("div");l.className="pxs pxbin";l.style.left=(W*i/n)+"px";l.style.width=(W/n)+"px";l.textContent=w;l.dataset.w=w;p.box.appendChild(l)});
+ let ball=null,done=0,hold=null;
+ const drop=()=>{if(ball||done)return;ball=M.Bodies.circle(W/2+(Math.random()-.5)*20,40,13,{restitution:.5,friction:.01,density:.004});M.Composite.add(p.eng.world,ball);sprite(p,ball,"pxball sm","",26,26)};
+ p.iv.push(setInterval(()=>{if(!ball||done)return;if(ball.position.y>H-binH+10&&ball.speed<.6){const i=Math.min(n-1,Math.floor(ball.position.x/(W/n))),w=o[i];done=1;
+  const lb=[...p.box.querySelectorAll(".pxbin")];lb[i].classList.add(w===ans?"good":"bad");lb.find(e=>e.dataset.w===ans).classList.add("good");
+  if(w===ans){sc(10);msg("✓ "+ans,"good win");confetti(p,ball.position.x,ball.position.y)}else msg(`✗ It's “${ans}”`,"bad");later(nextRound,1900)}},200));
+ const tilt=d=>{p.eng.gravity.x=d*.45;p.box.style.transform=`rotate(${d*1.5}deg)`};
+ btns(`<button class="btn ghost pxtilt" id="pxl">◀ Tilt</button><button class="btn" id="pxdrop">Drop ball</button><button class="btn ghost pxtilt" id="pxr">Tilt ▶</button>`);
+ $("pxdrop").onclick=drop;[["pxl",-1],["pxr",1]].forEach(([id,d])=>{const e=$(id);e.onpointerdown=ev=>{ev.preventDefault();tilt(d)};e.onpointerup=e.onpointerleave=e.onpointercancel=()=>tilt(0)});
+ p.box.onclick=()=>drop()}
+
+const G={stack:gStack,bowl:gBowl,cat:gCat,scale:gScale,pin:gPin};
+function start(box,k,keep={}){const opt=k==="bowl"?{g:0,mask:2,roof:1}:k==="cat"?{mask:2}:k==="pin"?{g:.9,mask:0}:{};
+ P=world(box,k,opt);if(keep.score!=null){P.score=keep.score;P.round=keep.round;P.ord=keep.ord}P.round++;$("pxmsg").hidden=true;box.style.transform="";G[k](P);stats();if(PXM.mode===2)msg(`${esc(PXM.names[PXM.turn])}’s turn!`,"turn")}
+function check(){const b=document.getElementById("pxbox");if(!b){if(P)stop();host=null;return}if(b===host)return;if(P)stop();host=b;
+ $("pxq").textContent="Choose 1 or 2 players to start";stats();load().then(m=>{M=m;if(!M){$("pxq").textContent="The physics engine couldn't load. Please refresh the page.";return}if(host===b)bindPick(b,b.dataset.k,null)})}
 let raf=0;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check()})}).observe(document.body,{childList:true,subtree:true});
 })();
 
 render();
+/* ===== Festive season: snow, lights, greeting ===== */
+(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate(),season=(m===11)||(m===0&&dd<=7);
+ let pref=null;try{pref=localStorage.getItem("xmas")}catch(e){}
+ if(!season&&pref!=="on")return;
+ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let on=pref?pref==="on":!RM,cv=null,raf=0,fl=[];
+ const btn=document.createElement("button");btn.className="xmbtn";btn.type="button";document.body.appendChild(btn);
+ const lights=()=>{const h=document.querySelector("header.top");if(!h||h.querySelector(".xmlights"))return;const l=document.createElement("div");l.className="xmlights";l.setAttribute("aria-hidden","true");l.innerHTML=Array.from({length:40},(_,i)=>`<i style="--c:${["#ff4d4d","#ffd23f","#3ddc84","#4dabf7","#f783ac"][i%5]};--d:${(i%5)*.3}s"></i>`).join("");h.appendChild(l)};
+ const make=()=>{cv=document.createElement("canvas");cv.className="xmsnow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);size();const n=innerWidth<600?45:90;
+  fl=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3.2,s:.4+Math.random()*1.1,a:Math.random()*6.3,w:.4+Math.random()*.9}))};
+ const size=()=>{if(!cv)return;const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cv.getContext("2d").setTransform(r,0,0,r,0,0)};
+ const tick=()=>{if(!on||!cv)return;const c=cv.getContext("2d"),W=innerWidth,H=innerHeight;c.clearRect(0,0,W,H);c.fillStyle="rgba(255,255,255,.9)";c.shadowColor="rgba(150,180,220,.8)";c.shadowBlur=4;
+  for(const f of fl){f.y+=f.s;f.a+=.01;f.x+=Math.sin(f.a)*f.w;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fill()}
+  raf=requestAnimationFrame(tick)};
+ const set=v=>{on=v;try{localStorage.setItem("xmas",v?"on":"off")}catch(e){}document.documentElement.classList.toggle("xmas",v);btn.textContent=v?"❄ Snow on":"❄ Snow off";btn.setAttribute("aria-pressed",v);
+  cancelAnimationFrame(raf);if(v){if(!cv)make();cv.hidden=false;tick();lights()}else if(cv){cv.hidden=true}};
+ btn.onclick=()=>set(!on);addEventListener("resize",size);
+ document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden&&on)tick()});
+ new MutationObserver(()=>{if(on)lights()}).observe(document.body,{childList:true});
+ set(on);
+ if(on){let seen=null;try{seen=sessionStorage.getItem("xmgreet")}catch(e){}if(!seen){const t=document.createElement("div");t.className="xmgreet";t.innerHTML=`🎄 <b>Merry Christmas & Happy New Year 2027!</b> ✨`;document.body.appendChild(t);setTimeout(()=>t.classList.add("out"),5200);setTimeout(()=>t.remove(),6000);try{sessionStorage.setItem("xmgreet",1)}catch(e){}}}
+})();
+
 try{const p=localStorage.getItem(K+"-t");if(p)unlock().then(()=>{teaUI();rerender()}).catch(()=>{})}catch(e){}
 
 }
