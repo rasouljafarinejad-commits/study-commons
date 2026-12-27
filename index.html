@@ -648,6 +648,7 @@ html:not(.xmas) .xmlights{display:none}
 .rabtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.rabtns .btn.on{background:#e03131;animation:xpulse 1s infinite}
 .fnmus{font-size:14px;vertical-align:middle;margin-left:8px}
 @media (max-width:600px){.xdock{bottom:116px}.xdock button{width:36px;height:36px;font-size:16px}}
+.acth{margin:14px 0 6px;color:#5b3fc4}.actr{display:grid;grid-template-columns:minmax(120px,40%) 1fr 40px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.actr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.actr i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#7c5cff,#ff4f8b)}.actr b{text-align:right}
 </style>
 <style>
 .wrnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
@@ -10771,8 +10772,10 @@ if(CLOUD.gc&&/github\.io$/.test(location.hostname)){const s=document.createEleme
  const cnt=()=>{try{window.goatcounter&&window.goatcounter.count({path:location.pathname+(location.hash?location.hash.replace("#","/"):""),title:document.title})}catch(e){}};s.onload=cnt;document.head.appendChild(s);addEventListener("hashchange",()=>setTimeout(cnt,50))}
 
 /* ===== Activity counting (GoatCounter events; anonymous, no names) ===== */
-const TRK=(()=>{const on=!!(CLOUD.gc&&/github\.io$/.test(location.hostname)),q=[],seen={};
- const send=(path,title)=>{if(!on)return;const go=()=>{try{window.goatcounter.count({path,title:title||path,event:true})}catch(e){}};if(window.goatcounter&&window.goatcounter.count)go();else q.push(go)};
+const TRK=(()=>{const on=!!(CLOUD.gc&&/github\.io$/.test(location.hostname)),q=[],seen={},last={};
+ const dbOn=window.CLOUDON&&!/^(localhost|127\.)/.test(location.hostname);
+ const db=path=>{if(!dbOn)return;const k=path,n=Date.now();if(last[k]&&n-last[k]<3000)return;last[k]=n;try{fetch(CLOUD.sbUrl+"/rest/v1/events",{method:"POST",keepalive:true,headers:{apikey:CLOUD.sbKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:String(path).slice(0,120)})}).catch(()=>0)}catch(e){}};
+ const send=(path,title)=>{db(path);if(!on)return;const go=()=>{try{window.goatcounter.count({path,title:title||path,event:true})}catch(e){}};if(window.goatcounter&&window.goatcounter.count)go();else q.push(go)};
  if(on){const iv=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(iv);q.splice(0).forEach(f=>f())}},1000);setTimeout(()=>clearInterval(iv),60000)}
  return{send,once(k,path,title){if(seen[k])return;seen[k]=1;send(path,title)}}})();
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;
@@ -10792,6 +10795,24 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;le
  if(t.closest("#xinst"))TRK.send("app/install-button","Install button pressed");
 },true);
 addEventListener("appinstalled",()=>TRK.send("app/installed","App installed"));
+{const pv=()=>TRK.send("page/"+((location.hash||"#home").slice(1)||"home"),"Page");setTimeout(pv,1500);addEventListener("hashchange",()=>setTimeout(pv,100))}
+/* teacher-only activity dashboard */
+const ACTG=[["page/","Pages visited"],["game-open/","Games opened"],["game-start/","Games started"],["chat-open/","Chatterbox chats opened"],["chat-done/","Chatterbox chats finished"],["fun/","Fun zone"],["magazine/","Commons Weekly"],["read-aloud/","Read Aloud"],["speaking/","Speaking"],["chatterbox/","Chatterbox tools"],["class/","Class features"],["app/","App"]];
+async function actShow(days=7){const o=modal(`<h3>📊 Activity</h3><p class="small">Anonymous counts from everyone using the app. No names are recorded.</p><div class="xmb">${[[1,"Today"],[7,"Last 7 days"],[30,"Last 30 days"]].map(([d,l])=>`<button class="btn ${d===days?"":"ghost"}" data-act="${d}">${l}</button>`).join("")}</div><div id="actb">Loading…</div>`);o.querySelector(".xmbox").style.maxWidth="620px";
+ o.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{o.remove();actShow(+b.dataset.act)});
+ const since=new Date(Date.now()-days*864e5).toISOString(),box=o.querySelector("#actb");
+ try{let rows=[],off=0;for(let i=0;i<10;i++){const r=await fetch(CLOUD.sbUrl+`/rest/v1/events?select=path&created_at=gte.${since}&path=neq.setup%2Ftest&order=id.desc&limit=1000&offset=${off}`,{headers:{apikey:CLOUD.sbKey}});if(!r.ok)throw 0;const j=await r.json();rows=rows.concat(j);if(j.length<1000)break;off+=1000}
+  if(!rows.length){box.innerHTML="<p>No activity yet in this period.</p>";return}
+  const cnt={};rows.forEach(r=>cnt[r.path]=(cnt[r.path]||0)+1);
+  const GN={drop:"Word Drop",stack:"Sentence Shelf",bowl:"Word Bowling",cat:"Grammar Catapult",scale:"Balance Scale",pin:"Pinball Quiz",mill:"Grammar Millionaire",wmill:"Word Millionaire",judge:"Speed Judge",rush:"Word Rush",hang:"Hangman",cards:"Funny Cards",madlib:"Silly Stories",xword:"Crossword",wsearch:"Word Search",scram:"Unscramble",memo:"Memory Match",angel:"Angel Numbers",bm:"Book or Movie Match",scr:"Scrabble",sink:"Sink the Ship"};
+ const nice=p=>{let m=p.match(/^chat-(open|done)\/(.+)$/);if(m){const c=(typeof CHATS!=="undefined"?CHATS:[]).find(x=>x.id===m[2]);return c?c.t:m[2]}
+  if((m=p.match(/^page\/(.+)$/))){const a=document.querySelector(`a[href="#${m[1]}"]`);return a&&a.textContent.trim()?a.textContent.trim()+" ("+m[1]+")":m[1]}
+  if((m=p.match(/^game-(open|start)\/([a-z]+)(?:\/(\d)p)?$/)))return(GN[m[2]]||m[2])+(m[3]?` · ${m[3]} player${m[3]==="2"?"s":""}`:"");
+  if((m=p.match(/^read-aloud\/set-(\d)$/))&&typeof RASETS!=="undefined")return RASETS[+m[1]]?RASETS[+m[1]][0]:p;
+  return p.replace(/^[^/]+\//,"").replace(/-/g," ")};
+  box.innerHTML=`<p><b>${rows.length}</b> actions recorded.</p>`+ACTG.map(([pre,lab])=>{const L=Object.entries(cnt).filter(([p])=>p.startsWith(pre)).sort((a,b)=>b[1]-a[1]).slice(0,12);if(!L.length)return"";const mx=L[0][1];
+   return`<h4 class="acth">${lab}</h4>`+L.map(([p,n])=>`<div class="actr"><span>${esc(nice(p))}</span><i style="width:${Math.max(4,n/mx*100)}%"></i><b>${n}</b></div>`).join("")}).join("")}catch(e){box.innerHTML="<p>Couldn't load the activity. Check your internet.</p>"}}
+if(window.CLOUDON){const ab=document.createElement("button");ab.type="button";ab.id="xact";ab.title="Activity (teacher)";ab.textContent="📊";ab.hidden=true;const dk=document.querySelector(".xdock");if(dk)dk.appendChild(ab);ab.onclick=()=>actShow(7);setInterval(()=>{ab.hidden=!TEA},800)}
 
 render();
 /* ===== Festive season: snow, lights, greeting ===== */
