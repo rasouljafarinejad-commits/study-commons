@@ -10732,11 +10732,9 @@ addEventListener("hashchange",()=>{const v=document.getElementById("view");if(!v
  let bip=null;const inst=document.getElementById("xinst"),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;inst.hidden=false});
- if(ONGH&&!standalone)inst.hidden=false;
- const android=/android/i.test(navigator.userAgent);
- inst.onclick=async()=>{if(bip){bip.prompt();await bip.userChoice.catch(()=>0);bip=null;return}
-  modal(`<h3>Install The Study Commons</h3>${ios?`<ol class="xsteps"><li>Tap the <b>Share</b> button <span class="xios">⎋</span> at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app appears on your home screen.</li></ol>`:android?`<ol class="xsteps"><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>`:`<ol class="xsteps"><li>In Chrome or Edge, click the <b>install icon</b> <span class="xios">⊕</span> at the right end of the address bar.</li><li>Or open the <b>⋮</b> menu → <b>Cast, save and share</b> → <b>Install page as app…</b></li><li>Click <b>Install</b>.</li></ol>`}<p class="small">Already installed? Open <b>Study Commons</b> from your home screen or apps list.</p>`)};
- addEventListener("appinstalled",()=>{TROPHY("App installed!","Find it on your home screen")});
+ if(ONGH&&ios&&!standalone)inst.hidden=false;
+ inst.onclick=async()=>{if(bip){bip.prompt();await bip.userChoice.catch(()=>0);bip=null;inst.hidden=true}else modal(`<h3>Install The Study Commons</h3><ol class="xsteps"><li>Tap the <b>Share</b> button <span class="xios">⎋</span> at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app appears on your home screen.</li></ol>`)};
+ addEventListener("appinstalled",()=>{inst.hidden=true;TROPHY("App installed!","Find it on your home screen")});
  if(ONGH&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 function modal(h){const o=document.createElement("div");o.className="xmodal";o.innerHTML=`<div class="xmbox" role="dialog" aria-modal="true"><button class="xmx" aria-label="Close">✕</button>${h}</div>`;document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.closest(".xmx"))o.remove()};return o}
