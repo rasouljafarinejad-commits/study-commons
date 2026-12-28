@@ -9081,7 +9081,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ck){S.c[t.d
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
 if(t.id==="teabtn"){openTea();return}
 if(t.id==="teacancel"){$("#teadlg").hidden=true;return}
-if(t.id==="teago"){$("#teamsg").textContent="Checking…";(window.TLOGIN?window.TLOGIN():Promise.resolve()).then(()=>unlock()).then(()=>{$("#teadlg").hidden=true;if($("#tearem").checked){try{localStorage.setItem(K+"-t","1")}catch(e){}}teaUI();rerender()}).catch(()=>{$("#teamsg").textContent=window.TLOGIN?"That email and password didn't work. Please try again.":"Teacher mode opens only for the app’s owner, signed in to Claude."});return}
+if(t.id==="teago"){$("#teamsg").textContent="Checking…";(window.TLOGIN?window.TLOGIN():Promise.resolve()).then(()=>unlock()).then(()=>{$("#teadlg").hidden=true;if($("#tearem").checked){try{localStorage.setItem(K+"-t","1")}catch(e){}}teaUI();rerender()}).catch(err=>{const m=String(err&&err.message||"");$("#teamsg").textContent=!window.TLOGIN?"Teacher mode opens only for the app’s owner, signed in to Claude.":m==="need"?"Please type your email and password.":m==="auth"?"That email and password didn't work. Please try again.":(window.TLOGOUT&&window.TLOGOUT(),"You signed in, but your teacher data didn't load. Check your connection and try again.")});return}
 if(t.id==="tablit"){const k=S.lastBook||"ht";location.hash=S["lastBk"+k]||k+"-guides"}
 else if(t.id==="tabeb")location.hash="eb-paper1";
 else if(t.id==="tabee")location.hash="ee";
