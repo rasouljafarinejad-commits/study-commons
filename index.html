@@ -1593,7 +1593,10 @@ button.skc:hover{background:rgba(255,230,120,.35);border-color:#ffe27a;box-shado
 @keyframes msay{to{opacity:1;transform:none}}
 #mpop{position:fixed;left:50%;margin-left:-60px;bottom:-160px;z-index:9999;pointer-events:none;transition:bottom .35s cubic-bezier(.3,1.6,.5,1)}#mpop.show{bottom:70px}#mpop .mascot{position:static;height:120px;animation:none}
 @media (max-width:520px){h2.hasmascot{padding-right:84px;min-height:80px}.mascot{height:84px}.mascot-say{right:72px;font-size:11px}}
-@media (prefers-reduced-motion:reduce){.mascot{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}}.mascot.lit-salesman{height:112px;border-radius:7px;border:2px solid #d9d6cf;box-sizing:border-box}
+h2.hasmascot:has(.lit-salesman){padding-right:118px}.lit-salesman+.mascot-say{right:106px}
+@media(max-width:640px){.mascot.lit-salesman{height:92px}h2.hasmascot:has(.lit-salesman){padding-right:92px}.lit-salesman+.mascot-say{right:86px}}
+</style>
 <style id="ctcss">.grvid video{width:100%;border-radius:14px;border:3px solid #2b2116;background:#000;aspect-ratio:16/9;display:block}.ctplaybtn{margin-left:auto;border:2.5px solid #2b2116;background:#ffd84d;color:#2b2116;border-radius:999px;padding:5px 14px;font:400 16px Bangers,Impact,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:2px 2px 0 #2b2116}
 .ctplaybtn:active{translate:1px 1px;box-shadow:1px 1px 0 #2b2116}
 .ctpanel.play img{animation:ctkb 6s ease-out both}
@@ -2020,14 +2023,15 @@ let TO=0;window.SAY=(w,o)=>{load();const v=IDX&&IDX[norm(w)];if(v){try{speechSyn
   if(a.readyState>=1)go();else{a.addEventListener("loadedmetadata",go,{once:true});a.load()}return}base(w,o)};setTimeout(load,3000)})();
 
 /* ===== Book mascots (original Canva AI art) ===== */
-(()=>{const M={wave:"Good morrow!",grad:"Grammar time",handmaid:"Blessed be the fruit!",trophy:"Bravo!",think:"To think, or not to think…",sing:"Speak, speak!",listen:"Quoth the Raven: listen!",write:"Get writing",oops:"Try again, good friend!",game:"Charge!",sleepy:"Night owl?",explore:"Onward, to adventure!"};
+(()=>{const M={wave:"Good morrow!",grad:"Grammar time",handmaid:"Blessed be the fruit!",salesman:"Attention must be paid!",trophy:"Bravo!",think:"To think, or not to think…",sing:"Speak, speak!",listen:"Quoth the Raven: listen!",write:"Get writing",oops:"Try again, good friend!",game:"Charge!",sleepy:"Night owl?",explore:"Onward, to adventure!"};
 const LIT={handmaid:"handmaid",wave:"wave",grad:"wave",trophy:"sing",think:"think",sing:"sing",listen:"listen",write:"write",oops:"think",game:"game",explore:"game"};
 const R={"ll-grammar":"grad","eb-coursebook":"grad","eb-pearson":"grad","ht-guides":"handmaid","ds-guides":"grad","ht-techniques":"handmaid",
 "ll-vocab":"think","ll-words":"think","ht-vocab":"think","ds-vocab":"think","ds-lit":"think","ds-comp":"think","ht-chapters":"explore","ht-practice":"think",
 "ll-speaking":"sing","eb-speaking":"sing","eb-ioa":"sing","eb-paper2":"listen","ll-writing":"write","eb-paper1":"write","eb-p1-letter":"write","eb-p1-informal":"write",
 "ll-practice":"game","ht-games":"game","ds-games":"game","ht-quiz":"trophy","ds-quiz":"trophy","ll-dg":"explore","ll-mag":"explore","ll-zine":"explore","ll-zinefest":"explore"};
-const pick=()=>{let k=R[document.documentElement.dataset.route]||"wave";const h=new Date().getHours();return k};
-window.MASCOT=k=>{const f=LIT[k];return f?`<img class="mascot lit lit-${f}" src="mascot/lit-${f}.webp" alt="" aria-hidden="true" loading="lazy">`:`<img class="mascot m-${k}" src="mascot/${k}.webp" alt="" aria-hidden="true" loading="lazy">`};
+const pick=()=>{const bk=BK();if(bk)return bk;let k=R[document.documentElement.dataset.route]||"wave";const h=new Date().getHours();return k};
+const BK=()=>{const r=document.documentElement.dataset.route||"";return r.startsWith("ds-")?"salesman":r.startsWith("ht-")?"handmaid":""};
+window.MASCOT=k=>{const f=BK()||LIT[k];return f?`<img class="mascot lit lit-${f}" src="mascot/lit-${f}.webp" alt="" aria-hidden="true" loading="lazy">`:`<img class="mascot m-${k}" src="mascot/${k}.webp" alt="" aria-hidden="true" loading="lazy">`};
 const add=()=>{const v=document.getElementById("view");if(!v)return;const h=v.querySelector("h2");if(!h||h.querySelector(".mascot")||h.closest(".mg,.pdwrap"))return;const k=pick();if(!k)return;h.classList.add("hasmascot");h.insertAdjacentHTML("beforeend",MASCOT(k)+`<span class="mascot-say">${M[k]}</span>`)};
 let T=0;new MutationObserver(()=>{clearTimeout(T);T=setTimeout(add,30)}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(add,500);
 /* cheer on correct / wrong answers */
