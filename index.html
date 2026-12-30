@@ -1633,6 +1633,15 @@ h2.hasmascot:has(.lit-salesman){padding-right:118px}.lit-salesman+.mascot-say{ri
 .ctx{margin:0 12px 8px;padding:9px 11px;background:#f3e6c8;border-left:4px solid #b5532a;border-radius:6px;font-size:15px}.ctfact{background:#e4efe0;border-left-color:#3a7d44}
 .ctv{display:flex;flex-wrap:wrap;gap:6px;margin:0 12px 8px;font-size:13px}.ctv span{background:#fff;border:1px solid #d9c9a8;border-radius:999px;padding:3px 9px}.ctv b{color:#8a3b12}
 .ctown{margin:0 12px 12px}.ctown summary{cursor:pointer;font-weight:700;font-size:14px}.ctown textarea{width:100%;box-sizing:border-box;font:16px Comico,"Comic Sans MS",cursive;border:2px solid #2b2116;border-radius:10px;padding:8px}</style>
+<style id="scsm">
+.top .wrap{position:relative}
+.scsmasc{position:absolute;right:0;top:14px;width:170px;height:170px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 6px rgba(255,255,255,.35);display:grid;place-items:center;animation:scsbob 4.5s ease-in-out infinite;transform-origin:50% 90%;pointer-events:none;z-index:1}
+.scsmasc img{width:78%;height:auto;display:block}
+@keyframes scsbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@media(max-width:1100px){.scsmasc{width:120px;height:120px}}
+@media(max-width:900px){.scsmasc{display:none}}
+@media(prefers-reduced-motion:reduce){.scsmasc{animation:none}}
+</style>
 </head>
 <body>
 <style>
@@ -1685,6 +1694,7 @@ body[data-side=ee]{--tint:light-dark(#f3eee1,#141c2e)}
 <div class="wrap">
 <div class="brandrow"><span class="logobox scbadge"><img src="sc-badge.png" alt="The Study Commons"></span><div class="brandtxt"><h1>The Study Commons</h1><span class="slogan">Read deeply, Think freely, Write boldly</span></div></div>
 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px"><button id="teabtn" class="teabtn">Teacher</button><div class="tabs" role="tablist"><button class="tab" id="tablit" role="tab">Quill &amp; Curtain</button><button class="tab" id="tabeb" role="tab">English B</button><button class="tab" id="tabee" role="tab">Extended Essay</button><button class="tab" id="tabll" role="tab">The Language Lab</button></div></div>
+<div class="scsmasc" aria-hidden="true"><img src="scs-mascot.webp" alt=""></div>
 </div>
 </header>
 <div id="teadlg" class="teadlg" hidden><div class="teabox"><h3>Teacher mode</h3><p class="small">The answer keys are kept in your private storage, not in the app’s page. They open only for you, the app’s owner, when you are signed in to Claude.</p><label class="small" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="tearem"> Remember on this device (only on your own computer)</label><p class="small no" id="teamsg"></p><div class="ctrl"><button class="btn" id="teago">Unlock</button><button class="btn ghost" id="teacancel">Cancel</button></div></div></div>
