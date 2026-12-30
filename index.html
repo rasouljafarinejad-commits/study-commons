@@ -1936,9 +1936,9 @@ ol.qs li::before{color:var(--acc)}
   try{S.cancel();if(S.paused&&S.resume)S.resume();S.speak(u)}catch(_){toast();return}
   setTimeout(()=>{if(!started&&!S.speaking)toast()},2000)}})();
 
-(()=>{const base=window.SAY;let IDX=null,L=false,A=null;const load=()=>{if(L)return;L=true;fetch("aud/w/index.json").then(r=>r.ok?r.json():null).then(j=>{IDX=j||{}}).catch(()=>{IDX={}})};
+(()=>{const base=window.SAY;let IDX=null,L=false,A=null;const load=()=>{if(L)return;L=true;const g=u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({}));Promise.all([g("aud/w/index.json"),g("aud/s/index.json")]).then(([w,x])=>{for(const k in x)x[k][3]=1;IDX=Object.assign({},w,x)})};
 const norm=t=>String(t).toLowerCase().replace(/’/g,"'").replace(/[\[\]]/g,"").replace(/\s+/g," ").trim().replace(/^[\s.,!?;:—–\-"'“”]+|[\s.,!?;:—–\-"'“”]+$/g,"");
-let TO=0;window.SAY=(w,o)=>{load();const v=IDX&&IDX[norm(w)];if(v){try{speechSynthesis.cancel()}catch(e){}try{A&&A.pause()}catch(e){}clearTimeout(TO);const f="aud/w/w"+String(v[0]).padStart(2,"0")+".mp3",st=Math.max(0,v[1]-.08),en=v[1]+v[2]+.12;
+let TO=0;window.SAY=(w,o)=>{load();const v=IDX&&IDX[norm(w)];if(v){try{speechSynthesis.cancel()}catch(e){}try{A&&A.pause()}catch(e){}clearTimeout(TO);const f=(v[3]?"aud/s/s":"aud/w/w")+String(v[0]).padStart(2,"0")+".mp3",st=Math.max(0,v[1]-.08),en=v[1]+v[2]+.12;
   const a=new Audio(f+"#t="+st.toFixed(2)+","+en.toFixed(2));A=a;const go=()=>{try{if(Math.abs(a.currentTime-st)>.3)a.currentTime=st}catch(e){}a.play().catch(()=>base(w,o));TO=setTimeout(()=>{try{a.pause()}catch(e){}},(en-st)*1000+150)};
   if(a.readyState>=1)go();else{a.addEventListener("loadedmetadata",go,{once:true});a.load()}return}base(w,o)};setTimeout(load,3000)})();
 const ENC=null;
