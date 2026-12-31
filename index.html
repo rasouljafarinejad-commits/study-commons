@@ -2033,7 +2033,7 @@ const pick=()=>{const bk=BK();if(bk)return bk;let k=R[document.documentElement.d
 const HQ={"ht-guides":"Context is all.","ht-vocab":"…the power of the words it contains.","ht-chapters":"I tell, therefore you are.","ht-techniques":"We lived in the gaps between the stories.","ht-practice":"I intend to last.","ht-games":"Larynx, I spell."};
 const BK=()=>{const r=document.documentElement.dataset.route||"";return r.startsWith("ds-")?"salesman":r.startsWith("ht-")?"handmaid":""};
 window.MASCOT=k=>{const f=BK()||LIT[k];return f?`<img class="mascot lit lit-${f}" src="mascot/lit-${f}.webp" alt="" aria-hidden="true" loading="lazy">`:`<img class="mascot m-${k}" src="mascot/${k}.webp" alt="" aria-hidden="true" loading="lazy">`};
-const add=()=>{const v=document.getElementById("view");if(!v)return;const h=v.querySelector("h2");if(!h||h.querySelector(".mascot")||h.closest(".mg,.pdwrap"))return;if(document.documentElement.dataset.route==="ht-cartoons")return;const k=pick();if(!k)return;h.classList.add("hasmascot");h.insertAdjacentHTML("beforeend",MASCOT(k)+`<span class="mascot-say">${HQ[document.documentElement.dataset.route]||M[k]}</span>`)};
+const add=()=>{const v=document.getElementById("view");if(!v)return;const h=v.querySelector("h2");if(!h||h.querySelector(".mascot")||h.closest(".mg,.pdwrap"))return;if(document.documentElement.dataset.route==="ct-cartoons")return;const k=pick();if(!k)return;h.classList.add("hasmascot");h.insertAdjacentHTML("beforeend",MASCOT(k)+`<span class="mascot-say">${HQ[document.documentElement.dataset.route]||M[k]}</span>`)};
 let T=0;new MutationObserver(()=>{clearTimeout(T);T=setTimeout(add,30)}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(add,500);
 /* cheer on correct / wrong answers */
 let last=0;const pop=k=>{const n=Date.now();if(n-last<2500)return;last=n;let p=document.getElementById("mpop");if(!p){p=document.createElement("div");p.id="mpop";document.body.appendChild(p)}p.innerHTML=MASCOT(k);p.className="show";clearTimeout(p._t);p._t=setTimeout(()=>p.className="",1400)};
@@ -3048,7 +3048,7 @@ const techOf=ch=>TECH.filter(t=>ch>=t.r[0]&&ch<=t.r[1]&&!(t.r[0]===21&&ch!==21&&
 const coreIdx=ch=>{const qs=COMP[ch]||[],lit=qs.map((q,i)=>q[0]==="~"?-1:i).filter(i=>i>=0);if(lit.length<=5)return lit;const out=[];for(let k=0;k<5;k++)out.push(lit[Math.round(k*(lit.length-1)/4)]);return[...new Set(out)]},done=ch=>coreIdx(ch).filter(i=>(S.a[`c${ch}-${i}`]||"").trim()).length;
 let st={lq:{},rq:{},ch:S.ch||1,tw:0,vb:0,vm:"cards",vi:0,flip:false,vq:null,mcq:{},fill:{},fig:{},sort:{},ord:[],fixn:0,lvl:"HL",pi:0,sp:-1,sq:null,t:0,ti:null,sel:{}};
 
-const NAV={ht:[["ht-guides","Section guides"],["ht-vocab","Vocabulary"],["ht-chapters","Comprehension"],["ht-techniques","Literary analysis"],["ht-practice","Quizzes"],["ht-games","Gilead Games"],["ht-cartoons","Cartoons"]],eb:[["eb-paper1","Paper 1"],["eb-paper2","Paper 2"],["eb-ioa","Individual oral"],["eb-class","Class activities"]] };
+const NAV={ht:[["ht-guides","Section guides"],["ht-vocab","Vocabulary"],["ht-chapters","Comprehension"],["ht-techniques","Literary analysis"],["ht-practice","Quizzes"],["ht-games","Gilead Games"]],eb:[["eb-paper1","Paper 1"],["eb-paper2","Paper 2"],["eb-ioa","Individual oral"],["eb-class","Class activities"]] };
 
 const V={},V0={};const CLS=[["eb-speaking","Speaking"],["eb-coursebook","Cambridge coursebook"],["eb-pearson","Pearson coursebook"]];const inCls=h=>CLS.some(c=>c[0]===h);const clsPills=h=>inCls(h)?`<div class="pills clsp" role="tablist" aria-label="Class activities">${CLS.map(c=>`<a href="#${c[0]}" class="pill${c[0]===h?" on":""}" role="tab" aria-selected="${c[0]===h}">${c[1]}</a>`).join("")}</div>`:"";const vHTML=h=>clsPills(h)+V[h]();NAV.ee=[];V.ee=()=>"";
 const LLV=[];
@@ -8313,7 +8313,7 @@ const ctView=()=>{const z=ctS(),o=st.cto||{},f=st.ctf||"all",tab=st.ctt||"c";
 ${o[i+"w"]?`<p class="ctx">${c.why}</p>`:""}${o[i+"f"]?`<p class="ctx ctfact">${c.fact}</p>`:""}
 <p class="ctv">${c.v.map(v=>`<span><b>${esc(v[0])}</b> ${esc(v[1])}</span>`).join("")}</p>
 <details class="ctown"><summary>✍️ Write your own punchline</summary><p class="small">Keep the first bubble. What else could ${esc(c.who)} say?</p><textarea data-ctw="${c.id}" rows="2" placeholder="${esc(c.b[0])} …">${esc(z[c.id]||"")}</textarea></details></figcaption></figure>`}).join("")})()}</div>`};
-V["ht-cartoons"]=ctView;V["ds-cartoons"]=ctView;
+V["ct-cartoons"]=ctView;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ct]");if(!b)return;e.preventDefault();const[k,x]=b.dataset.ct.split(":"),i=+x;st.cto=st.cto||{};
  if(k==="say"){const c=CTN[i];window.SAY&&SAY(c.b[0]+" "+c.b[1]);return}
  if(k==="play"){const c=CTN[i],pn=b.closest(".ctcard").querySelector(".ctpanel");pn.classList.remove("play");void pn.offsetWidth;pn.style.setProperty("--d2",(0.9+Math.min(4,c.b[0].length*0.065)).toFixed(2)+"s");pn.classList.add("play");setTimeout(()=>{window.SAY&&SAY(c.b[0]+" "+c.b[1])},500);return}
@@ -8323,7 +8323,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ct]");if(!
  st.cto[i+k]=!st.cto[i+k];rerender()});
 document.addEventListener("input",e=>{const t=e.target.closest("[data-ctw]");if(!t)return;ctS()[t.dataset.ctw]=t.value;save()});
 /* ===== Death of a Salesman ===== */
-NAV.ds=[["ds-guides","Section guides"],["ds-vocab","Vocabulary"],["ds-comp","Comprehension"],["ds-lit","Literary analysis"],["ds-quiz","Quizzes"],["ds-games","Salesman Games"],["ds-cartoons","Cartoons"]];
+NAV.ds=[["ds-guides","Section guides"],["ds-vocab","Vocabulary"],["ds-comp","Comprehension"],["ds-lit","Literary analysis"],["ds-quiz","Quizzes"],["ds-games","Salesman Games"]];NAV.ct=[];
 const DSPDF={0:"1kevlchqq5kfiHwpG8-X3icGXbYCAYHVh",1:"1u_oe9pgYuAFtCzI-kM8c0doRg1N6cTKQ"};
 const dsBook=i=>DSPDF[i]?`<p class="bookln"><a class="btn" href="https://drive.google.com/file/d/${DSPDF[i]}/view" target="_blank" rel="noopener">📖 Read ${DSD.sec[i].act==="Requiem"?"the Requiem":"Section "+DSD.sec[i].n} (PDF) ↗</a></p>`:"";
 const dsI=()=>{if(st.dss==null)st.dss=Math.min(DSD.sec.length-1,Math.max(0,+(S.dss||0)));return st.dss};
@@ -9416,16 +9416,16 @@ document.addEventListener("pointerup",e=>{if(!wrDrag)return;const D=wrDrag;wrDra
 document.addEventListener("pointercancel",()=>{if(wrDrag){wrDrag=null;save()}});
 new MutationObserver(()=>{if(document.querySelector("#wrmm line:not([x1])"))wrMlines();if(document.querySelector("[data-wpw]:not([data-ch])")){document.querySelectorAll("[data-wpw]").forEach(s=>s.dataset.ch=1);wrUsed()}}).observe(document.documentElement,{childList:true,subtree:true});
 
-const render=()=>{let h=(location.hash||"").slice(1);h={"eb-model":"eb-p1-letter","eb-informal":"eb-p1-informal","eb-blog":"eb-p1-blog"}[h]||h;if(!V[h])h=S.last&&V[S.last]?S.last:"ht-chapters";route=h;S.last=h;prDay();save();document.documentElement.dataset.route=h;
-const side=h.slice(0,2);document.documentElement.style.setProperty("--acc",side==="eb"?"var(--blue)":side==="ee"?"#e2600c":side==="ll"?"#6b46c1":side==="ds"?"#b5532a":"var(--red)");{const ee=side==="ee",w=$("#eewrap");w.hidden=!ee;document.querySelector(".sub").hidden=ee;document.querySelector("main").hidden=ee;$("#tabee").setAttribute("aria-selected",ee);if(ee){const f=$("#eeframe");f.loading="eager";requestAnimationFrame(eeSize);setTimeout(eeHook,300)}}
-document.body.dataset.side=side;$("#tabeb").setAttribute("aria-selected",side==="eb");$("#tablit").setAttribute("aria-selected",side==="ht"||side==="ds");$("#tabll").setAttribute("aria-selected",side==="ll");
+const render=()=>{let h=(location.hash||"").slice(1);h={"eb-model":"eb-p1-letter","eb-informal":"eb-p1-informal","eb-blog":"eb-p1-blog","ht-cartoons":"ct-cartoons","ds-cartoons":"ct-cartoons"}[h]||h;if(!V[h])h=S.last&&V[S.last]?S.last:"ht-chapters";route=h;S.last=h;prDay();save();document.documentElement.dataset.route=h;
+const side=h.slice(0,2);document.documentElement.style.setProperty("--acc",side==="eb"?"var(--blue)":side==="ee"?"#e2600c":side==="ll"?"#6b46c1":side==="ds"?"#b5532a":side==="ct"?"#7a3fb0":"var(--red)");{const ee=side==="ee",w=$("#eewrap");w.hidden=!ee;document.querySelector(".sub").hidden=ee;document.querySelector("main").hidden=ee;$("#tabee").setAttribute("aria-selected",ee);if(ee){const f=$("#eeframe");f.loading="eager";requestAnimationFrame(eeSize);setTimeout(eeHook,300)}}
+document.body.dataset.side=side;$("#tabeb").setAttribute("aria-selected",side==="eb");$("#tablit").setAttribute("aria-selected",side==="ht"||side==="ds"||side==="ct");$("#tabll").setAttribute("aria-selected",side==="ll");
 if(inCls(h)){S.lastCls=h;save()}
 {const lk=n=>{const cl=n[0]==="eb-class";const href=cl?(S.lastCls||"eb-speaking"):n[0];return`<a href="#${href}" class="${n[0]===h||(cl&&inCls(h))||(n[0]==="eb-paper1"&&h.startsWith("eb-p1-"))?"on":""}">${n[1]}</a>`};
-const book=side==="ht"||side==="ds";if(book){S["lastBk"+side]=h;S.lastBook=side;save()}
+const book=side==="ht"||side==="ds"||side==="ct";if(book){S["lastBk"+side]=h;S.lastBook=side;save()}
 const bk=(k,l,ic,sub)=>`<a href="#${S["lastBk"+k]||k+"-guides"}" class="bk${side===k?" on":""}"><span><b>${l}</b><small>${sub}</small></span></a>`;
-const ebRow=NAV.eb.map(lk).join(""),bkRow=bk("ht","The Handmaid’s Tale","📕","Margaret Atwood · novel")+bk("ds","Death of a Salesman","💼","Arthur Miller · play");
+const ebRow=NAV.eb.map(lk).join(""),bkRow=bk("ht","The Handmaid’s Tale","📕","Margaret Atwood · novel")+bk("ds","Death of a Salesman","💼","Arthur Miller · play")+`<a href="#ct-cartoons" class="bk${side==="ct"?" on":""}"><span><b>Literary Cartoons</b><small>Jokes &amp; quote wall</small></span></a>`;
 const w=$("#subnav");w.classList.toggle("two",book);
-w.innerHTML=book?`<div class="srow bkrow">${bkRow}</div><div class="srow s2">${NAV[side].map(lk).join("")}</div>`:side==="eb"?ebRow:NAV[side].map(lk).join("");{const sc=()=>[w,...w.querySelectorAll(".srow")].forEach(r=>{const o=r.querySelector(":scope>a.on");if(o&&r.scrollWidth>r.clientWidth)r.scrollLeft=Math.max(0,o.offsetLeft-r.offsetLeft-(r.clientWidth-o.offsetWidth)/2)});requestAnimationFrame(sc);setTimeout(sc,500)}}
+w.innerHTML=book?`<div class="srow bkrow">${bkRow}</div>${NAV[side].length?`<div class="srow s2">${NAV[side].map(lk).join("")}</div>`:""}`:side==="eb"?ebRow:NAV[side].map(lk).join("");{const sc=()=>[w,...w.querySelectorAll(".srow")].forEach(r=>{const o=r.querySelector(":scope>a.on");if(o&&r.scrollWidth>r.clientWidth)r.scrollLeft=Math.max(0,o.offsetLeft-r.offsetLeft-(r.clientWidth-o.offsetWidth)/2)});requestAnimationFrame(sc);setTimeout(sc,500)}}
 $("#view").innerHTML=vHTML(h);wc();};
 const rerender=()=>{const y=scrollY;$("#view").innerHTML=vHTML(route);wc();scrollTo(0,y)};
 const wc=()=>{const bu=$("#bul"),bt=document.querySelector("textarea[data-k^=ion]");if(bu&&bt){const n=bt.value.split("\n").filter(l=>l.replace(/[•\-\s]/g,"")).length;bu.textContent=`${n} of 10 bullet points`;bu.className=n>10?"no":"small"}const w=$("#wc");if(!w)return;const t=document.querySelector("textarea[data-k^=pw],textarea[data-k^=iw],textarea[data-k^=tw]");if(!t)return;const n=(t.value.trim().match(/\S+/g)||[]).length;const r=route==="eb-p1-informal"?[100,150]:st.lvl==="SL"?[250,400]:[450,600];w.textContent=`${n} words · target ${r[0]}–${r[1]}`;w.className=n>=r[0]&&n<=r[1]?"ok":"small"};
