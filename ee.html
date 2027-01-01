@@ -40,6 +40,10 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;bac
 .search input{border-radius:4px;font-family:"Source Serif 4",Georgia,serif}
 small,.tag,.cdtop small{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em}
 </style>
+<style>nav.links a.sfnav{background:linear-gradient(135deg,#0f8b8d,#13b3a4 55%,#f2b705);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(15,139,141,.45);animation:sfpulse 2.8s ease-in-out infinite}
+nav.links a.sfnav:hover{color:#fff;transform:translateY(-2px)}nav.links a.sfnav.on{background:linear-gradient(135deg,#0b6e70,#0f8b8d 60%,#d89e00);color:#fff;outline:3px solid #f2b705;outline-offset:2px}
+@keyframes sfpulse{0%,100%{box-shadow:0 4px 14px rgba(15,139,141,.45)}50%{box-shadow:0 4px 22px rgba(242,183,5,.6)}}
+@media(prefers-reduced-motion:reduce){nav.links a.sfnav{animation:none}}</style>
 </head>
 <body>
 
@@ -106,7 +110,7 @@ nav.links a:hover{color:var(--band);transform:translateY(-1px);box-shadow:0 2px 
   </div>
 </header>
 <nav class="links" aria-label="Sections"><div>
-  <a href="#elements">Elements</a><a href="#workshops">Workshops</a><a href="#phrases">Phrase bank</a><a href="#guide">Supervisor guide</a><a href="#criteria">Criteria A to E</a><a href="#samples">Samples</a><a href="#glossary">Glossary</a>
+  <a href="#elements">Elements</a><a href="#workshops">Workshops</a><a href="#phrases">Phrase bank</a><a href="#guide">Supervisor guide</a><a href="#criteria">Criteria A to E</a><a href="#finder" class="sfnav"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Source finder</a><a href="#samples">Samples</a><a href="#glossary">Glossary</a>
 </div></nav>
 
 <style>
@@ -220,6 +224,59 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
 .xc:hover{filter:brightness(1.12);box-shadow:0 2px 8px color-mix(in srgb,var(--sc) 35%,transparent)}
 .xn{margin-top:auto;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
 </style>
+<style>
+.sf{display:grid;gap:12px;margin-top:18px}
+.sfbar{display:flex;gap:8px;flex-wrap:wrap}
+.sfbar input{flex:1 1 260px;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.sfbar input:focus{outline:none;border-color:var(--teal)}
+.sfbtn{font:600 16px/1 inherit;border:0;border-radius:12px;padding:0 20px;min-height:48px;background:var(--band);color:#fff;cursor:pointer}
+.sfbtn.g{background:none;color:var(--band);border:2px solid var(--line)}
+.sffil{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:15px}
+.sffil label{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;min-height:40px}
+.sffil select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
+.sfmeta{color:var(--soft);font-size:14px}
+.sfres{display:grid;gap:12px}
+.sfc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:grid;gap:6px}
+.sfc h3{font-size:19px;font-weight:600;line-height:1.25}
+.sfc h3 a{color:inherit;text-decoration:none}.sfc h3 a:hover{text-decoration:underline}
+.sfau{color:var(--soft);font-size:15px}
+.sfab{font-size:15px;margin:0}
+.sfab.cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sftags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}
+.sftag{padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.sftag.oa{background:var(--gr);border-color:transparent}.sftag.dj{background:var(--bl);border-color:transparent}
+.sfact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sfact a,.sfact button{font:600 14px/1 inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.sfact .on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sfbox{border:2px dashed var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.sfbox h3{font-size:18px;margin-bottom:6px}
+.sflinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sflinks a{padding:10px 14px;border-radius:10px;background:var(--band);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.sfsaved{display:grid;gap:8px}
+.sfsv{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:15px}
+.sfck{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin-top:8px}
+.sfck label{display:flex;gap:6px;align-items:flex-start;font-size:14px}
+.sfcols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.sfcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band view" id="finder"><div class="wrap">
+  <div class="sechead"><div><h2>Source finder</h2><p>Search over 250 million scholarly works for journal articles on your topic. Use it to start your reading, then judge every source yourself with the checklist.</p></div></div>
+  <form class="sf" id="sfForm" autocomplete="off">
+    <div class="sfbar"><input id="sfQ" type="search" placeholder="Keywords, e.g. social media language learning" aria-label="Search keywords"><button class="sfbtn" type="submit">Search</button></div>
+    <div class="sffil">
+      <label><input type="checkbox" id="sfDoaj"> Vetted journals only (DOAJ)</label>
+      <label><input type="checkbox" id="sfOa" checked> Free to read</label>
+      <select id="sfYr" aria-label="Years"><option value="2021">Since 2021</option><option value="2016" selected>Since 2016</option><option value="2006">Since 2006</option><option value="">Any year</option></select>
+      <select id="sfField" aria-label="Subject"><option value="">Any subject</option><option value="12">Arts and humanities (literature, language)</option><option value="33">Social sciences (politics, education)</option><option value="32">Psychology</option><option value="20">Economics</option><option value="14">Business and management</option><option value="23">Environmental science</option><option value="11">Biology and agriculture</option><option value="13">Biochemistry and genetics</option><option value="16">Chemistry</option><option value="31">Physics and astronomy</option><option value="26">Mathematics</option><option value="17">Computer science</option><option value="27">Medicine</option></select>
+      <select id="sfSort" aria-label="Sort"><option value="">Best match</option><option value="cited_by_count:desc">Most cited</option><option value="publication_date:desc">Newest</option></select>
+    </div>
+  </form>
+  <div class="sfcols" style="margin-top:16px">
+    <div><p class="sfmeta" id="sfMeta">Type a few keywords and press Search. Try two or three key ideas from your research question rather than the whole question.</p><div class="sfres" id="sfRes"></div><div id="sfMore"></div></div>
+    <aside class="sfsaved"><div class="sfbox"><h3>My sources <span id="sfN"></span></h3><div id="sfSaved" class="sfsaved"><p class="sfmeta">Press Save on an article to keep it here, on this device.</p></div><div class="sfact" id="sfSvAct" hidden><button type="button" id="sfCopyAll">Copy all references (MLA)</button></div></div>
+    <div class="sfbox"><h3>Is it really peer reviewed?</h3><p class="sfab">No free index labels peer review directly. Journal articles in DOAJ journals have been checked for peer review. For others, open the journal’s website and look for “peer review” or “editorial policy”, and ask your supervisor or librarian if unsure.</p></div></aside>
+  </div>
+</div></section>
 <section class="band view" id="samples"><div class="wrap">
   <div class="sechead"><div><h2>Successful samples</h2><p>Top-band essays and reflection forms from İSTEK students, plus IB interdisciplinary samples. Filled buttons are essays, outlined ones are RPPFs and examiner comments. Read them with the criteria open, and never copy their wording.</p></div></div>
   <div class="xnote"><b>About the RPPF samples: the form has changed</b>
@@ -927,7 +984,7 @@ $('route').addEventListener('click',ev=>{const s=ev.target.closest('.st');if(s){
 $('allBtn').onclick=()=>{const q=$('q');if(!q.value.trim()){q.focus();return}stage=-1;route();cards();showView('elements',1)};
 $('q').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('allBtn').click()}});
 $('q').addEventListener('input',()=>{cards();if(view!=='elements')showView('elements')});
-const VIEWS=['elements','workshops','phrases','guide','criteria','samples','glossary'];let view='elements';
+const VIEWS=['elements','workshops','phrases','guide','criteria','finder','samples','glossary'];let view='elements';
 function showView(v,scroll){view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('nav.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(scroll!==0&&location.hash!=='#'+v&&!$('drawer').classList.contains('open'))history.replaceState(null,'','#'+v);if(scroll!==0){const n=document.querySelector('nav.links');const y=n.getBoundingClientRect().top+window.scrollY;if(window.scrollY>y||scroll)window.scrollTo({top:y,behavior:'smooth'})}}
 document.querySelector('nav.links').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();showView(a.getAttribute('href').slice(1),1)});
 const fromHash=()=>{const id=location.hash.slice(1);if(VIEWS.includes(id)){showView(id,0);return}if(E.some(e=>e.id===id))openEl(id);else if(W.some(w=>w.id===id))openW(id);else if(id.startsWith('guide-')){const i=GD.findIndex(x=>'guide-'+x.n===id);if(i>=0)openG(i)}};
@@ -1003,6 +1060,45 @@ route();cards();wgrid();crit();showView('elements',0);fromHash();
 <script>
 /* open external links through the main page (links inside this frame are otherwise blocked) */
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="http"]');if(!a||window.parent===window)return;try{const P=window.parent.document,b=P.createElement('a');b.href=a.href;b.target='_blank';b.rel='noopener';b.style.display='none';P.body.appendChild(b);ev.preventDefault();b.click();setTimeout(()=>b.remove(),100)}catch(e){}},true);
+</script>
+<script>
+{const $=i=>document.getElementById(i),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LK="eeSources";let saved=[];try{saved=JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){}
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(saved))}catch(e){}};
+let page=1,last=[],q="";
+const abs=ix=>{if(!ix)return"";const w=[];for(const[k,v]of Object.entries(ix))for(const p of v)w[p]=k;return w.join(" ").replace(/\s+/g," ").trim()};
+const names=a=>(a.authorships||[]).map(x=>x.author&&x.author.display_name).filter(Boolean);
+const au=a=>{const n=names(a);return n.length>3?n.slice(0,3).join(", ")+" et al.":n.join(", ")};
+const inv=n=>{const p=n.trim().split(/\s+/);return p.length>1?p.pop()+", "+p.join(" "):n};
+const mla=a=>{const n=names(a),src=a.primary_location&&a.primary_location.source&&a.primary_location.source.display_name||"",doi=a.doi||"";let A=n.length?(n.length===1?inv(n[0]):n.length===2?inv(n[0])+", and "+n[1]:inv(n[0])+", et al."):"";return (A?A+". ":"")+"“"+(a.display_name||"").replace(/[.]$/,"")+".” "+(src?"<i>"+src+"</i>, ":"")+(a.publication_year||"")+(doi?", "+doi.replace("https://","")+".":".")};
+const apa=a=>{const n=names(a).map(x=>{const p=x.trim().split(/\s+/);const l=p.pop();return l+", "+p.map(y=>y[0]+".").join(" ")});const A=n.length>20?n.slice(0,19).join(", ")+", … "+n.at(-1):n.length>1?n.slice(0,-1).join(", ")+", & "+n.at(-1):(n[0]||"");const src=a.primary_location&&a.primary_location.source&&a.primary_location.source.display_name||"";return A+" ("+(a.publication_year||"n.d.")+"). "+(a.display_name||"")+". "+(src?"<i>"+src+"</i>. ":"")+(a.doi||"")};
+const plain=h=>h.replace(/<[^>]+>/g,"");
+const copy=(t,b)=>{const ok=()=>{const o=b.textContent;b.textContent="Copied!";setTimeout(()=>b.textContent=o,1500)};try{navigator.clipboard.writeText(t).then(ok,()=>fb())}catch(e){fb()}function fb(){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(e){}x.remove()}};
+const links=q=>{const e=encodeURIComponent(q);return`<div class="sflinks"><a href="https://scholar.google.com/scholar?q=${e}" target="_blank" rel="noopener">Google Scholar</a><a href="https://openalex.org/works?search=${e}" target="_blank" rel="noopener">OpenAlex</a><a href="https://doaj.org/search/articles?source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%22${e}%22%7D%7D%7D" target="_blank" rel="noopener">DOAJ</a><a href="https://eric.ed.gov/?q=${e}&ff1=pubPeer-Reviewed" target="_blank" rel="noopener">ERIC (education)</a><a href="https://core.ac.uk/search?q=${e}" target="_blank" rel="noopener">CORE</a></div>`};
+function card(a,i){const src=a.primary_location&&a.primary_location.source,oa=a.open_access&&a.open_access.is_oa,url=(a.open_access&&a.open_access.oa_url)||a.doi||a.id,ab=abs(a.abstract_inverted_index),sv=saved.some(x=>x.id===a.id);
+return`<article class="sfc"><h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(a.display_name)}</a></h3><div class="sfau">${esc(au(a))}${a.publication_year?" · "+a.publication_year:""}${src?" · <i>"+esc(src.display_name)+"</i>":""}</div>${ab?`<p class="sfab cl" data-ab>${esc(ab)}</p>`:`<p class="sfab sfmeta">No abstract in the index. Open the article to read it.</p>`}<div class="sftags">${oa?'<span class="sftag oa">Free to read</span>':'<span class="sftag">May need access</span>'}${src&&src.is_in_doaj?'<span class="sftag dj">DOAJ journal</span>':""}<span class="sftag">Cited ${a.cited_by_count||0} times</span></div><div class="sfact"><a href="${esc(url)}" target="_blank" rel="noopener">${oa?"Read free":"Open"}</a>${ab&&ab.length>260?'<button type="button" data-more>More of the abstract</button>':""}<button type="button" data-cite="${i}">Copy MLA</button><button type="button" data-apa="${i}">Copy APA</button><button type="button" data-save="${i}" class="${sv?"on":""}">${sv?"Saved":"Save"}</button></div></article>`}
+function showSaved(){$("sfN").textContent=saved.length?"("+saved.length+")":"";$("sfSvAct").hidden=!saved.length;
+$("sfSaved").innerHTML=saved.length?saved.map((s,i)=>`<div class="sfsv"><b>${esc(s.t)}</b><div class="sfmeta">${esc(s.a)} · ${esc(s.y)}</div><div class="sfck">${["Relevant to my question","Methods are clear","Recent enough","Author or journal is credible"].map((c,k)=>`<label><input type="checkbox" data-ck="${i}:${k}" ${s.ck&&s.ck[k]?"checked":""}> ${c}</label>`).join("")}</div><div class="sfact"><a href="${esc(s.u)}" target="_blank" rel="noopener">Open</a><button type="button" data-rm="${i}">Remove</button></div></div>`).join(""):'<p class="sfmeta">Press Save on an article to keep it here, on this device.</p>'}
+async function search(p){q=$("sfQ").value.trim();if(!q)return;page=p||1;
+const f=["type:article","primary_location.source.type:journal"];if($("sfOa").checked)f.push("open_access.is_oa:true");if($("sfDoaj").checked)f.push("primary_location.source.is_in_doaj:true");const y=$("sfYr").value;if(y)f.push("publication_year:"+y+"-"+new Date().getFullYear());const fd=$("sfField").value;if(fd)f.push("primary_topic.field.id:"+fd);
+const u="https://api.openalex.org/works?search="+encodeURIComponent(q)+"&filter="+f.join(",")+"&per-page=10&page="+page+($("sfSort").value?"&sort="+$("sfSort").value:"")+"&select=id,doi,display_name,publication_year,authorships,primary_location,open_access,cited_by_count,abstract_inverted_index";
+$("sfMeta").textContent="Searching…";if(page===1){$("sfRes").innerHTML="";last=[]}$("sfMore").innerHTML="";
+try{const r=await fetch(u);if(!r.ok)throw new Error(r.status);const d=await r.json();const rs=d.results||[];const st=last.length;last=last.concat(rs);
+$("sfMeta").textContent=d.meta.count?`About ${d.meta.count.toLocaleString()} articles found. Showing ${last.length}.`:"No articles found. Try fewer or broader keywords, or turn off a filter.";
+$("sfRes").insertAdjacentHTML("beforeend",rs.map((a,i)=>card(a,st+i)).join(""));
+if(last.length<d.meta.count)$("sfMore").innerHTML='<div class="sfact" style="margin-top:12px"><button type="button" id="sfNext">Show 10 more</button></div>';}
+catch(e){$("sfMeta").textContent="";$("sfRes").innerHTML=`<div class="sfbox"><h3>The search can’t run inside this view</h3><p class="sfab">Open the finder on the Study Commons website, or search your keywords directly in one of these free databases:</p>${links(q)}</div>`}}
+$("sfForm").addEventListener("submit",e=>{e.preventDefault();search(1)});
+document.getElementById("finder").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id==="sfNext")return search(page+1);
+if(b.hasAttribute("data-more")){const p=b.closest(".sfc").querySelector("[data-ab]");p.classList.toggle("cl");b.textContent=p.classList.contains("cl")?"More of the abstract":"Less";return}
+if(b.dataset.cite)return copy(plain(mla(last[+b.dataset.cite])),b);
+if(b.dataset.apa)return copy(plain(apa(last[+b.dataset.apa])),b);
+if(b.dataset.save){const a=last[+b.dataset.save];const k=saved.findIndex(x=>x.id===a.id);if(k>=0){saved.splice(k,1);b.classList.remove("on");b.textContent="Save"}else{saved.push({id:a.id,t:a.display_name,a:au(a),y:a.publication_year,u:(a.open_access&&a.open_access.oa_url)||a.doi||a.id,m:plain(mla(a)),ck:[]});b.classList.add("on");b.textContent="Saved"}keep();showSaved();return}
+if(b.dataset.rm){saved.splice(+b.dataset.rm,1);keep();showSaved();return}
+if(b.id==="sfCopyAll")return copy(saved.map(s=>s.m).sort().join("\n\n"),b)});
+document.getElementById("finder").addEventListener("change",e=>{const c=e.target.closest("[data-ck]");if(!c)return;const[i,k]=c.dataset.ck.split(":").map(Number);saved[i].ck=saved[i].ck||[];saved[i].ck[k]=c.checked;keep()});
+showSaved();}
 </script>
 </body>
 </html>
