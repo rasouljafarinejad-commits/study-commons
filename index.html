@@ -1817,7 +1817,7 @@ html:not([data-route^="ll-mag"]):not([data-route^="ll-zine"]):not([data-route="l
 html:not([data-route^="ll-mag"]):not([data-route^="ll-zine"]):not([data-route="ll-occasions"]):not([data-route="ll-dg"]) body[data-side="tk"] #view h2{font-family:"Titan Stele",Georgia,serif!important;font-weight:400!important;letter-spacing:.03em}
 html:not([data-route^="ll-mag"]):not([data-route^="ll-zine"]):not([data-route="ll-occasions"]):not([data-route="ll-dg"]) body[data-side="tk"] #view :is(h3,h4,.dkcard b,.pxtile b){font-family:"Stream of Lethe",Georgia,serif!important;font-weight:400!important}
 html:not([data-route^="ll-mag"]):not([data-route^="ll-zine"]):not([data-route="ll-occasions"]):not([data-route="ll-dg"]) body[data-side="tk"] .sub a{font-family:"Stream of Lethe",Georgia,serif}
-.bk b{font-family:"Eagle Bluff",Georgia,serif!important;font-style:normal!important;font-weight:400!important}
+.sub a.bk,.sub a.bk *{font-family:Nunito,system-ui,sans-serif!important}.sub a.bk b{font-family:"Clash Display",Nunito,system-ui,sans-serif!important;font-style:normal!important;font-weight:600!important;letter-spacing:.005em}.sub a.bk small{font-weight:600!important;letter-spacing:.01em}
 .mg [data-a="cov1"] :is(.mgt,.mgsh){font-family:"Outlaw Grizzly",Georgia,serif!important;font-weight:400!important;letter-spacing:.01em!important}
 .mg [data-a="cov2"] :is(.mgt,.mgsh){font-family:"Outlaw Grizzly",Georgia,serif!important;font-weight:400!important;letter-spacing:.01em!important}
 .mg [data-a="cov3"] :is(.mgt,.mgsh){font-family:"Outlaw Grizzly",Georgia,serif!important;font-weight:400!important;letter-spacing:.01em!important}
@@ -1879,6 +1879,34 @@ background:linear-gradient(121deg,transparent 38%,rgba(0,0,0,.05) 39%,transparen
 .ww-s{font:400 .3em/1 "Permanent Marker",cursive;text-transform:uppercase;letter-spacing:.06em;margin:.35em 0 0 -1.6em;color:#222}
 .ww-note{position:absolute;right:-.6em;bottom:-.55em;width:3.3em;height:3.1em;display:grid;place-items:center;text-align:center;font:400 .36em/1.05 "Caveat Brush",cursive;color:#1c1b3a;background:#f9d423;box-shadow:2px 4px 8px rgba(0,0,0,.25);transform:rotate(4deg);padding:.2em}
 @media(max-width:700px){.top h1.ww{font-size:26px}.ww-note{right:-.5em;bottom:-.6em}}</style>
+<style id="subfancy">
+.sub{background:linear-gradient(180deg,color-mix(in srgb,var(--acc,#6d4aff) 7%,var(--bg)),var(--bg));border-bottom:0!important;box-shadow:0 6px 16px -10px rgba(30,20,60,.35)!important}
+.sub::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle at 6px -2px,transparent 6px,var(--bg) 6.5px) 0 0/12px 6px repeat-x;filter:drop-shadow(0 2px 1px rgba(30,20,60,.08));pointer-events:none}
+.sub .wrap{gap:10px!important;padding:12px 16px 14px!important;align-items:center}
+.sub a:not(.bk){position:relative;border:0!important;border-radius:999px!important;padding:9px 18px 9px!important;font-size:15px!important;letter-spacing:.01em;color:color-mix(in srgb,var(--acc,#6d4aff) 70%,#1d1b2e)!important;
+background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--acc,#6d4aff) 10%,#fff))!important;
+box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc,#6d4aff) 30%,transparent),0 3px 0 color-mix(in srgb,var(--acc,#6d4aff) 22%,transparent),0 6px 12px -6px rgba(30,20,60,.25)!important;
+transform:rotate(var(--rt,-1.2deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .25s}
+.sub a:not(.bk):nth-child(even){--rt:1.2deg}.sub a:not(.bk):nth-child(3n){--rt:-.5deg}
+.sub a:not(.bk)::before{content:"";position:absolute;inset:3px;border-radius:inherit;border:1.5px dashed color-mix(in srgb,var(--acc,#6d4aff) 35%,transparent);pointer-events:none}
+@media(hover:hover){.sub a:not(.bk):hover{transform:rotate(0) translateY(-2px) scale(1.04)}}
+.sub a:not(.bk).on{color:#fff!important;background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#6d4aff) 85%,#fff),var(--acc,#6d4aff) 55%,color-mix(in srgb,var(--acc,#6d4aff) 70%,#000))!important;
+box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--acc,#6d4aff) 55%,transparent),0 4px 0 color-mix(in srgb,var(--acc,#6d4aff) 60%,#000),0 10px 18px -6px color-mix(in srgb,var(--acc,#6d4aff) 60%,transparent)!important;transform:rotate(0) translateY(-1px) scale(1.05);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.sub a:not(.bk).on::before{border-color:rgba(255,255,255,.55)}
+.sub a:not(.bk).on::after{content:"";position:absolute;left:50%;bottom:-9px;width:10px;height:10px;background:var(--acc,#6d4aff);transform:translateX(-50%) rotate(45deg);border-radius:2px;filter:brightness(.8)}
+@media(prefers-reduced-motion:reduce){.sub a:not(.bk){transition:none}}
+</style>
+<style id="dymocss">
+.p1nav .pill:first-child{justify-self:start!important;width:max-content!important;position:relative!important;display:inline-flex!important;align-items:center;margin:6px 0 18px 6px!important;padding:.32em .7em .28em!important;
+font:400 clamp(24px,3.6vw,34px)/1 "Comico","Comic Sans MS",Impact,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;color:#fff!important;
+background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),#b3121f!important;
+border-radius:3px!important;
+text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(0,0,0,.45),1px 1px 0 rgba(120,0,10,.6)!important;
+box-shadow:none!important;filter:drop-shadow(2px 4px 3px rgba(40,20,10,.45));transform:rotate(-2.5deg)!important;overflow:visible!important}
+.p1nav .pill:first-child::before{content:""!important;position:absolute!important;left:50%;top:-11px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7b0,#f2c230 45%,#b38400)!important;box-shadow:0 2px 3px rgba(0,0,0,.45)!important;transform:translateX(-50%);border:0!important;z-index:2;display:block!important}
+.p1nav .pill:first-child::after{position:absolute!important;left:calc(100% + 18px);top:50%;transform:translateY(-50%) rotate(2.5deg);white-space:nowrap;font:400 17px/1.15 "Nice Bounce","Comic Sans MS",sans-serif!important;color:#fff6e0!important;letter-spacing:.02em!important;text-shadow:1px 1px 0 rgba(60,30,10,.5)!important;text-transform:none;margin:0!important}
+@media(max-width:560px){.p1nav .pill:first-child::after{white-space:normal;width:30vw;font-size:14px!important;left:calc(100% + 12px)}}
+</style>
 </head>
 <body>
 <style>
